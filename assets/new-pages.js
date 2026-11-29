@@ -427,7 +427,8 @@ Promise.all([fetch('data/rankings.json',{cache:'no-cache'}).then(r=>r.json()),fe
 if(!has('plAgenda')&&!has('rtList'))rememberTabs();
 }
 // shadow request (preview only, not connected yet)
-if(has('shForm'))document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('shMsg').textContent='This form isn\'t connected yet, so nothing was sent.'});
+if(has('shForm'))document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('sh-req'),m=document.getElementById('shMsg');
+ m.textContent=r&&!r.checked?'Please confirm you meet USA Weightlifting\'s national event coach requirements.':'This form isn\'t connected yet, so nothing was sent.';if(r&&!r.checked)r.focus();});
 // shadow page: each upcoming national event, the last day coach registration is free, and when USAW posts the schedule
 if(has('shEvents'))fetch('data/usaw-national-events.json',{cache:'no-cache'}).then(r=>r.json()).then(U=>{
  const evs=(U.events||[]).filter(e=>e.start>TODAY).sort((a,b)=>a.start<b.start?-1:1);

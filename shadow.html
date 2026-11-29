@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/new-pages.css?v=20261129b">
+<link rel="stylesheet" href="assets/new-pages.css?v=20261129c">
 </head>
 <body>
 
@@ -51,13 +51,27 @@
           <label for="sh-name">Your name<input id="sh-name" value="Example Coach"></label>
           <label for="sh-email">Email<input id="sh-email" type="email" value="coach@example.com"></label>
           <label for="sh-club">Club<input id="sh-club" value="Example Barbell Club"></label>
-          <label for="sh-cert">USAW coaching certification<select id="sh-cert"><option>None yet</option><option selected>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
+          <label for="sh-cert">USAW coaching certification<select id="sh-cert"><option selected>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
           <label for="sh-event">National event<select id="sh-event"><option>Loading USAW's national events…</option></select></label>
           <label for="sh-coach">Coach you'd like to shadow (optional)<input id="sh-coach" placeholder="Leave blank and the WSO will match you"></label>
         </div>
+        <label class="check" for="sh-req"><input id="sh-req" type="checkbox" required> I meet USA Weightlifting's requirements to register as a coach for a national event: a current Individual+ (coach) membership, USAW Level 1, SafeSport, American Development Model (ADM) training, USADA Coach Advantage training and a background check.</label>
         <label for="sh-why">What you want to learn<textarea id="sh-why" rows="3">Example: running a warm-up room and making attempt changes for two athletes in the same session.</textarea></label>
         <div class="row"><button class="btn" type="submit">Send request</button><span class="toast" id="shMsg" aria-live="polite"></span></div>
       </form>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:8px">Who can request</h3>
+        <p style="margin:0 0 8px;color:var(--dim);font-size:14px;max-width:75ch">Any coach who can register as a coach for a USAW national event. USA Weightlifting requires:</p>
+        <ul class="steps">
+          <li>A current <b>Individual+</b> membership, USAW's coach membership</li>
+          <li><b>USAW Level 1</b> coaching certification</li>
+          <li><b>SafeSport</b> certification</li>
+          <li><b>American Development Model (ADM)</b> training</li>
+          <li><b>USADA Coach Advantage</b> training</li>
+          <li>A <b>background check</b></li>
+        </ul>
+        <p class="note">As defined by USA Weightlifting: <a href="https://www.usaweightlifting.org/usaw-level-1-coaches-course" target="_blank" rel="noopener">How do I acquire credentials to coach at USAW National competitions?</a></p>
+      </div>
       <div>
         <h3 style="font-size:16px;margin-bottom:8px">How it works</h3>
         <ol class="steps">
@@ -77,12 +91,12 @@
     <details class="review" open><summary>Draft notes for the board</summary><dl>
       <dt>Status</dt><dd>The form isn't connected yet; nothing is sent. It will go to a WSO Google Form like the adaptive opt-in, and contact details stay private.</dd>
       <dt>Decided</dt><dd><ul>
+        <li>Who can request: any coach eligible to register as a coach for a USAW national event, as defined by USA Weightlifting (Individual+ membership, Level 1, SafeSport, ADM training, USADA Coach Advantage and a background check). Requesters confirm this on the form.</li>
         <li>A shadow coach registers themselves as a coach for the event; no athlete entry is needed.</li>
         <li>Shadow coaches pay their own way: travel, lodging and coach registration (free if done early).</li>
         <li>The shadow and the mentor coach agree sessions once USAW posts the schedule.</li>
       </ul></dd>
       <dt>To decide</dt><dd><ul>
-        <li>Who can request: current USAW coach membership, SafeSport and background check, and whether Level 1 is required.</li>
         <li>Who mentors: a volunteer form for experienced coaches, and any minimum standard.</li>
         <li>Who receives and matches requests, and from which WSO email address.</li>
         <li>Request deadline (suggested: before free coach registration ends) and places per event.</li>
@@ -96,6 +110,6 @@
 
 <footer><div class="wrap">This is a draft page under review by the PNW WSO and may change.</div></footer>
 <script src="assets/draft-bar.js?v=20261129"></script>
-<script src="assets/new-pages.js?v=20261129b"></script>
+<script src="assets/new-pages.js?v=20261129c"></script>
 </body>
 </html>
