@@ -1,5 +1,5 @@
 // Top-bar menus on every page: Coaches, Athletes and WSO, each a short list of the site's public pages.
-// Edit MENUS to add or move a page. (Draft pages are reached from the gold draft bar, assets/draft-bar.js.)
+// Edit MENUS to add or move a page. (Draft pages are in the gold "Drafts" menu, assets/draft-bar.js.)
 (function () {
   var MENUS = [
     ['Coaches', [['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'], ['qualifying-totals.html', '2027 qualifying totals']]],
@@ -16,12 +16,15 @@
   var css = document.createElement('style');
   css.textContent =
     '.nav-menu{position:relative}' +
-    '.topbar .nav-menu > button{font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 11px 9px 13px;cursor:pointer;background:transparent;color:#08172A;border:1.5px solid currentColor;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center}' +
+    // size, font and padding come from the page's own .pill-btn, so the menus always match the Calendar / Rankings buttons beside them
+    '.topbar .nav-menu > button{cursor:pointer;justify-content:center}' +
     '.topbar .nav-menu > button:hover{background:#08172A;color:#F8F8F8}' +
-    '@media (max-width:640px){.topbar .nav-menu > button{min-height:40px;padding:8px 12px;font-size:11.5px;letter-spacing:.06em}}' +
-    '.nav-menu > button::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 7px}' +
+    // pages whose phone layout stretches the buttons to fill each row (.nav-fill, set below): stretch the menus the same way
+    '.nav-fill .nav-menu,.nav-fill .draft-menu{flex:1 1 auto;min-width:0}.nav-fill .nav-menu > button,.nav-fill .draft-menu > button{width:100%}' +
+    '.nav-menu > button::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 2px}' +
     '.topbar .nav-menu > button[aria-expanded="true"]{background:#08172A;color:#F8F8F8;transition:none}' +
-    '.topbar .nav-menu > button.here{box-shadow:inset 0 -3px 0 #E0B025}' +
+    // current section: a small gold dot before the label (not a strip on the edge, which looked like a button hidden behind it)
+    '.topbar .nav-menu > button.here::before{content:"";width:7px;height:7px;border-radius:50%;background:#E0B025;margin-right:1px;flex:none}' +
     '.nav-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:50;min-width:230px;background:#FFFFFF;border:1px solid #CECECD;border-radius:12px;box-shadow:0 12px 32px rgba(8,23,42,.16);padding:6px;display:grid}' +
     '.nav-panel[hidden]{display:none}' +
     '.nav-panel a{display:block;padding:10px 12px;border-radius:8px;color:#08172A;text-decoration:none;font:500 14.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}' +
@@ -53,6 +56,13 @@
     wrap.appendChild(btn); wrap.appendChild(panel);
     right.insertBefore(wrap, before);
   });
+  // buttons don't pick up the page's line spacing the way links do: copy it from a link button so heights match
+  var ref = right.querySelector('a.pill-btn');
+  if (ref) { var lh = getComputedStyle(ref).lineHeight; [].forEach.call(right.querySelectorAll('.nav-menu > button'), function (b) { b.style.lineHeight = lh; }); }
+  // on phones some pages lay the top bar out as rows of stretched buttons (.topbar-right becomes display:contents)
+  var topbar = right.closest('.topbar');
+  function fill() { topbar.classList.toggle('nav-fill', getComputedStyle(right).display === 'contents'); }
+  fill(); window.addEventListener('resize', fill);
   document.addEventListener('click', function (e) { if (open && !open.panel.contains(e.target)) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { var b = open.btn; close(); b.focus(); } });
 })();
