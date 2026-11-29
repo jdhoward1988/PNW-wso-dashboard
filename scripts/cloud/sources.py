@@ -7,6 +7,8 @@ never has to fetch them itself (unattended runs can't approve web fetches):
                                      around them, in case the layout changes and parsing misses one.
   data/sanctioned-meets.json      — every row of the PNW WSO Sanctioned Meets Google Sheet
                                      (CSV export; the sheet must be viewable by anyone with the link).
+  data/wso-board.json             — the PNW WSO's leadership as listed on USAW's Pacific Northwest WSO page
+                                     (name, role, city, state, email); coach shadowing requests go to them.
 
 Adds a "sources" entry to data/cloud-status.json (run after sport80.mjs, which rewrites that file).
 A failed source keeps its previous file and is reported as ok: false. Standard library only.
@@ -17,6 +19,7 @@ from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data'
 NATIONAL_URL = 'https://www.usaweightlifting.org/national-events'
+BOARD_URL = 'https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest'
 SHEET_ID = '1TKmTIMT-Hm0bQHlxFZ7ZC_g9FJgRmO_wdLdfOiTQyl4'
 SHEET_URL = f'https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv&gid=0'
 UA = 'Mozilla/5.0 (compatible; pnw-wso-calendar-check; +https://github.com/Jdhoward1988/PNW-wso-dashboard)'
@@ -230,6 +233,32 @@ def sheet():
             'header': head, 'rows': recs}
 
 
+def board():
+    """The PNW WSO's leadership as USAW lists it (WSO Representatives and Athlete Reps): name, role, city,
+    state, email. The coach shadowing page sends requests to every listed address."""
+    final, _, body = get(BOARD_URL)
+    p = Lines(); p.feed(body); p.flush()
+    lines = [t for t, _ in p.lines]
+    start = next(i for i, t in enumerate(lines) if t.upper() == 'WSO REPRESENTATIVES')
+    members, role, cur = [], 'WSO Representative', []
+    for t in lines[start + 1:]:
+        if re.match(r'(?i)meeting minutes|instagram', t):
+            break
+        if t in ('City', 'State', 'Email'):
+            continue
+        if re.fullmatch(r'(?i)athlete reps?', t):
+            role = 'Athlete Rep'; cur = []; continue
+        cur.append(t)
+        if re.fullmatch(r'[^\s@]+@[^\s@]+\.[A-Za-z]{2,}', t):
+            if len(cur) >= 4:
+                name, city, state = cur[-4], cur[-3], cur[-2]
+                members.append({'name': name, 'role': role, 'city': city, 'state': state, 'email': t})
+            cur = []
+    if not members:
+        raise RuntimeError(f'no board members found on {final}; the page layout may have changed')
+    return {'source': BOARD_URL, 'members': members}
+
+
 def save(name, payload, key):
     out = DATA / name
     try:
@@ -249,7 +278,8 @@ def save(name, payload, key):
 def main():
     status, failed = {}, False
     for label, fn, fname, key in (('national', national, 'usaw-national-events.json', 'events'),
-                                  ('sanctionedSheet', sheet, 'sanctioned-meets.json', 'rows')):
+                                  ('sanctionedSheet', sheet, 'sanctioned-meets.json', 'rows'),
+                                  ('wsoBoard', board, 'wso-board.json', 'members')):
         try:
             res = fn()
             changed = save(fname, res, key)
