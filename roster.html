@@ -3,15 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>PNW WSO qualifying tracker (draft)</title>
+<title>PNW WSO qualifying tracker</title>
 <meta name="description" content="For PNW coaches: which lifters have made a 2027 USA Weightlifting qualifying total inside the qualifying window, and whose total was made too early to count.">
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pnw-wso-mark-64.png">
 <link rel="apple-touch-icon" href="assets/pnw-wso-mark-180.png">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/new-pages.css?v=20261129d">
+<link rel="stylesheet" href="assets/new-pages.css?v=20261129e">
 </head>
 <body>
 
@@ -35,7 +34,7 @@
 </div>
 
 <div class="hero"><div class="wrap">
-  <div class="eyebrow"><span class="tag">Draft</span><span>PNW WSO · for coaches</span><span id="pgUpdated"></span></div>
+  <div class="eyebrow"><span>PNW WSO · for coaches</span><span id="pgUpdated"></span></div>
   <h1>Qualifying tracker</h1>
   <p class="sub">Which PNW lifters have the total for a 2027 national event, and whose total is a legacy one: big enough, but made before the qualifying window opened, so it has to be done again.</p>
 </div></div>
@@ -76,17 +75,12 @@
     <li><b>Adaptive athletes</b>: lifters who have self-identified through the PNW WSO's adaptive opt-in form are marked Adaptive and checked against USAW's adaptive qualifying total for their class, which is 50% of the standard total, with the same window. To enter a national event as an adaptive athlete USAW also requires its health professional's approval form. Adaptive athletes who haven't opted in are checked against the standard total.</li>
   </ul>
 
-  <details class="review" style="margin-top:18px"><summary>Draft notes for the board</summary><dl>
-    <dt>Data</dt><dd>Nothing is typed in by hand. Every meet result since January 1 of last season, and each lifter's birth year, are saved daily to <code>data/results.json</code> from the public results table on each lifter's USAW rankings profile. Qualifying totals are read daily from USAW's own PDF into <code>data/qualifying-2027.json</code>.</dd>
-    <dt>Rule used</dt><dd>From USAW's 2027 qualifying totals page: the total must be posted inside the event's qualification period, and a lifter who makes the qualifying total for the class they lifted in can register in that or any other class. A total that misses the standard for the class it was made in can't be used for a lighter class.</dd>
-    <dt>Adaptive</dt><dd>The opt-in list is <code>data/adaptive.json</code>, the same one the rankings page uses. Adaptive totals are the ones USAW prints in its qualifying totals PDF (50% of the standard total, rounded by USAW). Only the word “Adaptive” is shown, never the category.</dd>
-    <dt>Limits</dt><dd><ul><li>Results appear here when USAW adds them to its rankings, which can lag a meet, especially international ones.</li><li>Totals made before August 1, 2026 were lifted in the old classes; they are checked against the 2027 class their bodyweight falls in.</li><li>Qualifying windows and event dates are still the ones entered from USAW's August 6, 2026 announcement. USAW's event pages are read daily for registration dates, but not every event has a page yet.</li><li>Age ranges used: Junior 15–20, U25 15–25, University 17–28, Youth 17 and under, Masters 35 and up.</li></ul></dd>
-  </dl></details>
 </div></section>
 </main>
 
-<footer><div class="wrap">This is a draft page under review by the PNW WSO and may change. Results come from USA Weightlifting's public rankings and update daily.</div></footer>
-<script src="assets/draft-bar.js?v=20261129"></script>
-<script src="assets/new-pages.js?v=20261129d"></script>
+<footer><div class="wrap">Results come from USA Weightlifting's public rankings and update daily.</div></footer>
+<script src="assets/draft-bar.js?v=20261129e"></script>
+<script src="assets/site-nav.js?v=20261129b"></script>
+<script src="assets/new-pages.js?v=20261129e"></script>
 </body>
 </html>
