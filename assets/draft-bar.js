@@ -1,24 +1,14 @@
-// Draft section bar: a clearly labeled row linking the three draft sections (Coaches, Athletes, WSO
-// resources), with a second row of the pages inside the section you're in. It sits under the top bar
-// on every page. To publish a page for real, move its link into the top bar and out of SECTIONS below.
+// Draft pages bar: a clearly labeled row of links to the pages still in review. It sits under the top bar on
+// every page. To publish a page, add it to MENUS in assets/site-nav.js and remove it from DRAFTS below.
 (function () {
-  var SECTIONS = [
-    { href: 'coaches.html', label: 'Coaches', pages: [
-      ['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'],
-      ['qualifying-totals.html', '2027 qualifying totals'], ['shadow.html', 'Coach shadowing']] },
-    { href: 'athletes.html', label: 'Athletes', pages: [
-      ['rankings.html', 'Rankings'], ['season-bests.html', 'Season bests'], ['outstanding-athletes.html', 'Outstanding athletes'],
-      ['club-standings.html', 'Club standings'], ['adaptive-results.html', 'Adaptive results']] },
-    { href: 'wso.html', label: 'WSO resources', pages: [
-      ['referees.html', 'Referees'], ['quarterly-update.html', 'Quarterly update']] }
+  // Pages still in review. Published pages are in the top-bar menus (assets/site-nav.js).
+  var DRAFTS = [
+    ['coaches.html', 'Coaches section'], ['athletes.html', 'Athletes section'], ['wso.html', 'WSO section'],
+    ['shadow.html', 'Coach shadowing'], ['quarterly-draft.html', 'Quarterly update draft']
   ];
   var top = document.querySelector('.topbar');
   if (!top || document.querySelector('.draftbar')) return;
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  // the section you're in: its own page, or a page listed in it (rankings sits in Athletes only when opened from there)
-  var cur = SECTIONS.filter(function (s) { return s.href === here; })[0] ||
-            SECTIONS.filter(function (s) { return here !== 'rankings.html' && s.pages.some(function (p) { return p[0] === here; }); })[0];
-
   var css = document.createElement('style');
   css.textContent =
     '.draftbar{background:#FBF4DE;border-bottom:1px solid #E8D9A6;font-family:Inter,system-ui,sans-serif}' +
@@ -42,21 +32,13 @@
     '@media print{.draftbar{display:none}}';
   document.head.appendChild(css);
 
-  var link = function (href, label, cls) {
-    return '<a href="' + href + '"' + (href === here ? ' aria-current="page"' : '') + (cls ? ' class="' + cls + '"' : '') + '>' + label + '</a>';
-  };
   var bar = document.createElement('div');
   bar.className = 'draftbar';
   bar.setAttribute('role', 'navigation');
-  bar.setAttribute('aria-label', 'Draft sections in review');
-  var html = '<div class="db-in"><span class="db-label"><b>Draft</b><span>In review, may change</span></span><nav>' +
-    SECTIONS.map(function (s) { return link(s.href, s.label, s === cur && s.href !== here ? 'in' : ''); }).join('') + '</nav></div>';
-  if (cur) html += '<div class="db-sub"><div class="db-in"><span class="db-here">' + cur.label + '</span><nav aria-label="' + cur.label + ' pages">' +
-    cur.pages.map(function (p) { return link(p[0], p[1]); }).join('') + '</nav></div></div>';
-  bar.innerHTML = html;
+  bar.setAttribute('aria-label', 'Draft pages in review');
+  bar.innerHTML = '<div class="db-in"><span class="db-label"><b>Draft pages</b><span>In review, may change</span></span><nav>' +
+    DRAFTS.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('') + '</nav></div>';
   top.insertAdjacentElement('afterend', bar);
-  [].forEach.call(bar.querySelectorAll('nav'), function (nav) {
-    var a = nav.querySelector('a[aria-current],a.in');
-    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - 12;
-  });
+  var nav = bar.querySelector('nav'), cur = nav.querySelector('a[aria-current]');
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 12;
 })();

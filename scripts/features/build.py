@@ -191,27 +191,33 @@ def youth_team_table(since):
 
 out['teams']['youth'] = {'season': youth_team_table('0101'), 'since': youth_team_table(NEW_CLASSES)}
 
-# ---- quarter since new classes ----
-since = [(c, x) for c, x in rows if x[7] >= NEW_CLASSES]
-Ls = lifter_entries(since)
+# ---- this quarter, for the draft quarterly letter ----
+# WSO quarters start in February, May, August and November. The rankings feed covers one season
+# (Jan 1 - Dec 31), so in January the quarter is counted from Jan 1.
+def quarter(frm):
+    since = [(c, x) for c, x in rows if x[7] >= frm]
+    Ls = lifter_entries(since)
+    youth_hi = []
+    for g, cl in d['youth'].items():
+        for cls, v in cl.items():
+            for x in v:
+                if x[7] >= frm and x[1] <= 3:
+                    youth_hi.append({'group': g, 'cls': cls, 'name': x[3], 'total': x[2], 'us': x[1], 'date': x[7], 'lvl': x[8], 'club': C[x[4]]})
+    return {
+        'from': frm, 'results': len(since), 'lifters': len({x[9] for _, x in since}),
+        'clubs': len({x[4] for _, x in since}),
+        'byDate': dict(collections.Counter(x[7] for _, x in since)),
+        'usTop10': sorted([{'cls': c, 'name': x[3], 'total': x[2], 'us': x[1], 'date': x[7], 'club': C[x[4]], 'lvl': x[8]} for c, x in since if x[1] <= 10], key=lambda r: r['us']),
+        'pnwFirsts': [{'cls': c, 'name': x[3], 'total': x[2], 'date': x[7], 'club': C[x[4]], 'lvl': x[8]} for c, x in since if x[0] == 1],
+        'intl': sorted({(x[3], x[7], c, x[2]) for c, x in since if x[8] == 'I'}, key=lambda r: r[1]),
+        'national': len([1 for _, x in since if x[8] == 'N']),
+        'bestQ': {s: sorted([l for l in Ls if l['sex'] == s], key=lambda l: -l['q'])[:3] for s in 'WM'},
+        'youth': sorted(youth_hi, key=lambda r: (r['us'], r['group'])),
+    }
+_m = int(d['updated'][5:7])
+_q = max([q for q in (2, 5, 8, 11) if q <= _m], default=1)
+out['quarterNow'] = quarter(f'{_q:02d}01')
 mon = collections.Counter(int(x[7][:2]) for _, x in rows)
-youth_hi = []
-for g, cl in d['youth'].items():
-    for cls, v in cl.items():
-        for x in v:
-            if x[7] >= NEW_CLASSES and x[1] <= 3:
-                youth_hi.append({'group': g, 'cls': cls, 'name': x[3], 'total': x[2], 'us': x[1], 'date': x[7], 'lvl': x[8], 'club': C[x[4]]})
-out['quarter'] = {
-    'from': NEW_CLASSES, 'results': len(since), 'lifters': len({x[9] for _, x in since}),
-    'clubs': len({x[4] for _, x in since}),
-    'byDate': dict(collections.Counter(x[7] for _, x in since)),
-    'usTop10': sorted([{'cls': c, 'name': x[3], 'total': x[2], 'us': x[1], 'date': x[7], 'club': C[x[4]], 'lvl': x[8]} for c, x in since if x[1] <= 10], key=lambda r: r['us']),
-    'pnwFirsts': [{'cls': c, 'name': x[3], 'total': x[2], 'date': x[7], 'club': C[x[4]], 'lvl': x[8]} for c, x in since if x[0] == 1],
-    'intl': sorted({(x[3], x[7], c, x[2]) for c, x in since if x[8] == 'I'}, key=lambda r: r[1]),
-    'national': len([1 for _, x in since if x[8] == 'N']),
-    'bestQ': {s: sorted([l for l in Ls if l['sex'] == s], key=lambda l: -l['q'])[:3] for s in 'WM'},
-    'youth': sorted(youth_hi, key=lambda r: (r['us'], r['group'])),
-}
 # ---- adaptive results: self-identified (opted-in) PNW athletes matched to adaptive sessions in USAW results books ----
 optin = json.load(open(os.path.join(DATA, 'adaptive.json')))['athletes']
 AR = json.load(open(os.path.join(DATA, 'adaptive-results.json')))

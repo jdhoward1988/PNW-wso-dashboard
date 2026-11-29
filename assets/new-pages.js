@@ -66,7 +66,7 @@ if(has('qtTable')){
  const st={sex:'W',age:null,sub:null,adp:false};
  const ageBtns=document.getElementById('qtAge'),subBtns=document.getElementById('qtSub'),tbl=document.getElementById('qtTable');
  if(!Q){document.getElementById('qtHead').textContent='Totals not loaded yet';tbl.innerHTML='<tbody><tr><td class="empty">The 2027 totals appear here once they\'re read from USAW\'s 2027 Qualifying Totals PDF. Each weight class gets a row, with one column per national event the age group can qualify for.</td></tr></tbody>';ageBtns.innerHTML=['Open','Youth','Junior','U25','University','Masters'].map((a,i)=>`<button type="button" aria-pressed="${i===0}" disabled>${a}</button>`).join('');return;}
- document.getElementById('qtStatus').textContent='Loaded from USAW\'s 2027 Qualifying Totals.';
+ setText('qtStatus','Loaded from USAW\'s 2027 Qualifying Totals.');
  const ages=[...new Set(Q.totals.map(r=>r.age))];st.age=ages[0];
  const subsFor=a=>[...new Set(Q.totals.filter(r=>r.age===a&&r.sub).map(r=>r.sub))];
  ageBtns.innerHTML=ages.map((a,i)=>`<button type="button" data-k="${esc(a)}" aria-pressed="${i===0}">${esc(a)}</button>`).join('');
@@ -157,79 +157,53 @@ if(has('monthChart')){
  document.getElementById('monthChart').innerHTML=s+'</svg>';})();
 }
 if(has('letter')){
-// quarterly letter
+// draft quarterly letter for the current WSO quarter (Feb, May, Aug and Nov starts). Figures come from the
+// nightly data (D.quarterNow); upcoming events and deadlines from the calendar data. [Bracketed] text is for
+// the board to fill in before sending.
 (function(){
- const Q=D.quarter;
- const meet=(d,l)=>{if(l==='I'&&d>='0826'&&d<='0830')return '2026 Pan American Youth Championships';if(d==='0829'||d==='0830')return 'Paramount Grand Prix';if(d>='0911'&&d<='0913')return 'Virus Weightlifting Series 2';if(d>='0925'&&d<='0927'&&l==='N')return 'Wodapalooza SoCal';if(d==='1003'||d==='1004')return 'the PNW WSO Championship';return '';};
- const at=(d,l)=>{const m=meet(d,l);return m?` at ${m}`:` on ${fd(d)}`};
+ const Q=D.quarterNow,y=D.season,from=`${y}-${Q.from.slice(0,2)}-${Q.from.slice(2)}`;
  const cl=c=>c.replace(/^(Wo)?men's /i,'').replace(/^(\d+)\+kg$/,'+$1 kg').replace(/(\d)kg$/,'$1 kg');
- const word=n=>['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]||String(n);
- const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
  const sexw=c=>c.startsWith('Women')?'women':'men';
- const champs=(Q.byDate['1003']||0)+(Q.byDate['1004']||0);
- const top3=D.teams.open.since.A.slice(0,3);const ytop=D.teams.youth.since.A.slice(0,2);
- const qw=Q.bestQ.W[0],qmn=Q.bestQ.M[0];
- const youthTop=Q.youth.filter(y=>!Q.intl.some(i=>i[0]===y.name)).slice(0,4);
- // USAW's men's 95 kg national list shows a total above Wiitanen's that was entered in error, so his 359 kg is the top legitimate total.
- const US_FIX={'Daniel Wiitanen':1};
- const nat=Q.usTop10.map(r=>({...r,us:US_FIX[r.name]||r.us})).sort((a,b)=>a.us-b.us);
- const ord2=n=>n===1?'the top total':`#${n}`;
- const blocks=[
-  ['p',`Dear PNW lifters, coaches, clubs and meet directors,`],
-  ['p',`Here is our update for August 1 through ${new Date(D.updated+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})}, the first quarter under USA Weightlifting's new bodyweight categories.`],
-
-  ['h','New weight classes'],
-  ['p',`USAW moved to the new IWF bodyweight categories on August 1. Rankings, season bests and national qualifying totals all use them now.`],
-  ['ul',[`Senior and junior women: 49, 53, 57, 61, 69, 77, 86 and +86 kg`,`Senior and junior men: 60, 65, 70, 75, 85, 95, 110 and +110 kg`,`Youth: 45 to +77 kg for girls and 55 to +95 kg for boys, with separate classes for 13 & Under and 11 & Under`]],
-
-  ['h','By the numbers'],
-  ['p',`It was a busy first quarter in the new classes.`],
-  ['ul',[`${Q.lifters} PNW lifters from ${Q.clubs} clubs set ${Q.results} season-best totals`,`${champs} of them came at the PNW WSO Championship on October 3–4, our busiest weekend of the year`,`${Q.national} came at national meets, mostly Virus Weightlifting Series 2 in September`]],
-
-  ['h','On the national stage'],
-  ['p',`${cap(word(nat.length))} PNW lifters rank in the top 10 in the country in their class.`],
-  ['ul',nat.map(r=>`${r.name} (${tc(r.club)}): ${ord2(r.us)} in the US in the ${sexw(r.cls)}'s ${cl(r.cls)}, ${r.total} kg${at(r.date,r.lvl)}`)],
-
-  ['h','Representing the US'],
-  ['p',`Four PNW lifters competed for Team USA this quarter, and all four delivered.`],
-  ['ul',[`Katharine Estep (Alpha Barbell): 6th in the world in the women's 61 kg at the IWF World Championships in Ningbo, China, with 104 kg, 130 kg and 234 kg`,`Reagan Herchold (Puget Sound Weightlifting): gold in the snatch, the clean & jerk and the total in the U15 women's 57 kg at the Pan American U15 and U17 Championships in Guayaquil, Ecuador, with 71 kg, 85 kg and 156 kg`,`Kaia Jacobs (Heroic Barbell): bronze in the snatch, the clean & jerk and the total in the U17 women's +77 kg at the same Pan American Championships, with 88 kg, 115 kg and 203 kg`,`Piper Jones (Catalyst Athletics): bronze in the clean & jerk and the total in the U17 women's 53 kg at the Pan American Championships, with 64 kg, 84 kg and 148 kg`]],
-
-  ['h','Best lifters'],
-  ['p',`Scored with Q-points, the method USAW uses to name Best Lifter at its national events, the top performances since August 1 were:`],
-  ['ul',[`${qw.name} (${tc(qw.club)}): ${qw.q.toFixed(1)} Q-points, ${qw.total} kg at ${qw.bw} kg bodyweight${at(qw.date,qw.lvl)}`,`${qmn.name} (${tc(qmn.club)}): ${qmn.q.toFixed(1)} Q-points, ${qmn.total} kg at ${qmn.bw} kg bodyweight${at(qmn.date,qmn.lvl)}`]],
-
-  ['h','Youth'],
-  ['p',`Beyond the Pan Am team, PNW youth lifters are near the top of the national youth rankings.`],
-  ['ul',youthTop.map(y=>`${y.name} (${tc(y.club)}): #${y.us} in the US in the ${y.group.replace(' Under',' & Under').replace('-','–')} ${cl(y.cls)}, ${y.total} kg`)],
-
-  ['h','Club standings'],
-  ['p',`Clubs are scored the way USAW scores teams at national meets, with each club's best five women and five men counting. Youth clubs have their own table, scored on Q-Youth.`],
-  ['ul',[...top3.map((t,i)=>`${['1st','2nd','3rd'][i]} overall: ${tc(t.club)}, ${t.pts} points`),...ytop.map((t,i)=>`${['1st','2nd'][i]} among youth clubs: ${tc(t.club)}, ${t.pts} points`)]],
-
-  ['h','2027 national events'],
-  ['p',`USAW's 2027 qualifying totals take effect January 1, and each event has its own qualifying window.`],
-  ['ul',[`National Championships & Virus Series 1, Columbus, OH, March 4–7: general registration opens November 10 and closes February 4`,`Masters & University Nationals, Richmond, VA, April 15–18`,`Youth, Junior & U25 Nationals, Colorado Springs, CO, June 22–27`,`Virus Series 2, Fort Worth, TX, September 9–12`,`Virus Finals, San Juan, Puerto Rico, December 2–5`]],
-
-  ['h','New on the PNW WSO site'],
-  ['p',`The site has grown this quarter.`],
-  ['ul',[`Competition calendar: USAW-sanctioned meets, courses and camps in Alaska, Oregon and Washington, plus national events, updated daily`,`Rankings: every PNW lifter by weight class, age group and club, updated each Wednesday`,`Season bests, outstanding athletes and club standings, built from the rankings`,`2027 qualifying totals for every national event, filtered by age group, including adaptive totals`,`Adaptive results for athletes who opt in through the adaptive form`,`Add Your Event, for meet directors listing a planned meet`,`Coach shadowing requests for 2027 national events`]],
-
-  ['h','Coming up'],
-  ['p',`Mark your calendar.`],
-  ['ul',[`Valley Strength Harvest, November 22`,`USAW Level 1 courses in Portland, Richland, Anchorage and Federal Way, and Level 2 in Portland, November and December`,`Virus Weightlifting Finals, December 3–6`,`Third Pull and Winter Lifting-Land, January 23–24`,`Cully Strength Winter Open, February 6`,`Seattle Barbell Classic, February 13`]],
-
-  ['h','How you can help'],
-  ['p',`Two ways to get involved:`],
-  ['ul',[`Planning a meet? Add it to the calendar so lifters can plan around it.`,`Coaches can ask to shadow an experienced PNW coach at a 2027 national event.`]],
-
-  ['p',`Thanks for lifting, coaching and hosting in the PNW.`],
-  ['p',`Jacob Howard\nPNW WSO Board\n[contact email]`],
- ];
- const html=blocks.map(([t,v])=>t==='h'?`<h4>${esc(v)}</h4>`:t==='ul'?`<ul>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(v).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>').replace(/\n/g,'<br>')}</p>`).join('');
- document.getElementById('letter').innerHTML=`<p class="lt-sub">PNW WSO Quarterly Update · August–October ${D.season}</p>`+html;
- const text=`PNW WSO Quarterly Update: August–October ${D.season}\n\n`+blocks.map(([t,v],i)=>t==='h'?'\n'+v.toUpperCase():t==='ul'?v.map(x=>'  • '+x).join('\n'):v).join('\n\n').replace(/\n{3,}/g,'\n\n');
- document.getElementById('copyNl').addEventListener('click',()=>{const m=document.getElementById('copyMsg');
-  navigator.clipboard.writeText(text).then(()=>m.textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Letter selected; copy it manually'});});
+ const word=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten'][n]||String(n);
+ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ const lvl={N:'a national meet',I:'an international meet',A:'a North American Open Series meet',L:'a local meet'};
+ const QN={2:'February–April',5:'May–July',8:'August–October',11:'November–January',1:'January'}[+Q.from.slice(0,2)];
+ const end=new Date(D.updated+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ const start=new Date(from+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ Promise.all(['sport80-events','usaw-national-events'].map(n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null))).then(([S,U])=>{
+  const horizon=isoD(new Date(dOf(TODAY).getTime()+100*864e5));
+  const up=[];
+  // Sport80 names courses like "LEVEL 1 - FEDERAL WAY, WA": write them as a course, and don't repeat the city
+  const evName=e=>{const m=String(e.name).match(/^LEVEL\s*(\d)/i);return m?`USAW Level ${m[1]} Coaching Course`:tc(e.name).replace(/, (Ak|Or|Wa)\b/g,x=>x.toUpperCase())};
+  if(S)Object.entries(S.lists).forEach(([k,xs])=>xs.forEach(e=>{if(e.start>=TODAY&&e.start<=horizon)up.push([e.start,`${evName(e)}, ${e.city}, ${e.state}, ${fmtRange(e.start,e.end)}`])}));
+  if(U)(U.events||[]).forEach(e=>{if(e.start>=TODAY&&e.start<=horizon)up.push([e.start,`${e.name.replace(/^20\d\d\s+/,'')}, ${(e.location||'').split(' | ')[0].replace(', United States','')}, ${fmtRange(e.start,e.end)}`])});
+  up.sort((a,b)=>a[0]<b[0]?-1:1);
+  const dl=qualTargets(D.qt).filter(t=>t.close>=TODAY&&t.close<=horizon).map(t=>`${t.name}: totals must be made by ${fmtD(t.close)}`);
+  const nat=Q.usTop10.slice(0,6),best=[Q.bestQ.W[0],Q.bestQ.M[0]].filter(Boolean),top3=(D.teams.open.season.A||[]).slice(0,3);
+  const blocks=[
+   ['p','Dear PNW lifters, coaches, clubs and meet directors,'],
+   ['p',`Here is our update for ${start} through ${end}.`+(Q.results<10?' It has been a quieter stretch on the platform, so this update looks ahead.':'')],
+   ['h','By the numbers'],
+   ['ul',Q.results?[`${Q.lifters} PNW lifters from ${Q.clubs} clubs set ${Q.results} season-best totals`,...(Q.national?[`${Q.national} of them came at national meets`]:[])]:['No new PNW season-best totals yet this quarter']],
+   ...(nat.length?[['h','On the national stage'],['p',`${cap(word(nat.length))} PNW ${nat.length===1?'lifter ranks':'lifters rank'} in the top 10 in the country with a total from this quarter.`],
+    ['ul',nat.map(r=>`${r.name} (${tc(r.club)}): ${r.us===1?'the top total':'#'+r.us} in the US in the ${sexw(r.cls)}'s ${cl(r.cls)}, ${r.total} kg at ${lvl[r.lvl]||'a meet'}`)]]:[]),
+   ...(best.length?[['h','Best lifters'],['p','Scored with Q-points, the method USAW uses to name Best Lifter at its national events:'],
+    ['ul',best.map(b=>`${b.name} (${tc(b.club)}): ${b.q.toFixed(1)} Q-points, ${b.total} kg at ${b.bw} kg bodyweight`)]]:[]),
+   ['h','Club standings'],
+   ['ul',top3.length?top3.map((t,i)=>`${['1st','2nd','3rd'][i]} for the ${y} season so far: ${tc(t.club)}, ${t.pts} points`):['[Club standings]']],
+   ['h','Coming up'],
+   ['ul',up.length?up.map(x=>x[1]):['[Upcoming meets, courses and camps]']],
+   ...(dl.length?[['h','Qualifying deadlines'],['ul',dl]]:[]),
+   ['h','News from the WSO'],
+   ['ul',['[Board news, decisions and anything new on the site]']],
+   ['h','How you can help'],
+   ['ul',['Planning a meet? Add it to the calendar so lifters can plan around it.','Coaches can ask to shadow an experienced PNW coach at a 2027 national event.']],
+   ['p','Thanks for lifting, coaching and hosting in the PNW.'],
+   ['p','Jacob Howard\nPNW WSO Board\n[contact email]'],
+  ];
+  const html=blocks.map(([t,v])=>t==='h'?`<h4>${esc(v)}</h4>`:t==='ul'?`<ul>${v.map(x=>`<li>${esc(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</li>`).join('')}</ul>`:`<p>${esc(v).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>').replace(/\n/g,'<br>')}</p>`).join('');
+  document.getElementById('letter').innerHTML=`<p class="lt-sub">PNW WSO Quarterly Update · ${QN} ${Q.from.slice(0,2)==='11'?`${y}–${String(y+1).slice(2)}`:y}</p>`+html;
+ });
 })();
 }
 if(document.querySelector('.hub-grid')){
@@ -245,7 +219,8 @@ if(document.querySelector('.hub-grid')){
  const w=D.overall.W[0],m=D.overall.M[0];if(w&&m)put('best',`Top Q-points: <b>${esc(w.name)}</b> ${w.q.toFixed(1)} · <b>${esc(m.name)}</b> ${m.q.toFixed(1)}`);
  const c=(D.teams.open.season.A||[])[0];if(c)put('club',`Leading: <b>${esc(tc(c.club))}</b>, ${c.pts} points`);
  if(D.adaptive)put('adaptive',`<b>${D.adaptive.placings}</b> adaptive placings checked at ${D.adaptive.events.length} national events`);
- put('letter',`Covers August 1 to <b>${fmtD(D.updated)}</b>`);
+ put('letter','<b>August–October 2026</b>, written Nov 10, 2026');
+ if(D.quarterNow)put('letterDraft',`${D.quarterNow.results} season-best totals so far this quarter, through <b>${fmtD(D.updated)}</b>`);
  fetch('data/referees.json',{cache:'no-cache'}).then(r=>r.json()).then(R=>put('refs',`<b>${(R.referees||[]).length}</b> officials in Alaska, Oregon and Washington`)).catch(()=>{});
  fetch('data/sport80-events.json',{cache:'no-cache'}).then(r=>r.json()).then(S=>{const up=Object.values(S.lists).flat().filter(e=>e.start>=TODAY).sort((a,b)=>a.start<b.start?-1:1)[0];if(up)put('calendar',`Next: <b>${esc(tc(up.name))}</b>, ${fmtD(up.start)}`)}).catch(()=>{});
 })();
@@ -427,6 +402,10 @@ Promise.all([fetch('data/rankings.json',{cache:'no-cache'}).then(r=>r.json()),fe
 if(!has('plAgenda')&&!has('rtList'))rememberTabs();
 }
 // shadow request (preview only, not connected yet)
+// copy the letter on the page (draft or saved), as plain text
+if(has('copyNl'))document.getElementById('copyNl').addEventListener('click',()=>{const m=document.getElementById('copyMsg'),L=document.getElementById('letter');
+ const text=[...L.children].map(e=>e.tagName==='UL'?[...e.children].map(li=>'  • '+li.innerText).join('\n'):e.tagName==='H4'?'\n'+e.innerText.toUpperCase():e.innerText).join('\n\n').replace(/\n{3,}/g,'\n\n');
+ navigator.clipboard.writeText(text).then(()=>m.textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents(L);const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Letter selected; copy it manually'});});
 // shadow page forms: each one opens the coach's email app with the request or offer addressed to every
 // WSO representative and athlete rep USAW lists for the PNW (data/wso-board.json, re-read nightly)
 if(has('shForm')){
