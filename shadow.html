@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/new-pages.css?v=20261129c">
+<link rel="stylesheet" href="assets/new-pages.css?v=20261129d">
 </head>
 <body>
 
@@ -46,19 +46,45 @@
     <div class="panel" style="display:grid;gap:20px">
       <form class="mock" id="shForm" novalidate>
         <h3 style="font-size:16px">Request to shadow a coach</h3>
-        <p style="margin:0;color:var(--dim);font-size:14px">Coaches who want to learn warm-up room and attempt management can ask to shadow an experienced PNW coach at a national event. The WSO matches requests with coaches who volunteer.</p>
+        <p style="margin:0;color:var(--dim);font-size:14px">Coaches who want to learn warm-up room and attempt management can ask to shadow an experienced PNW coach at a national event. Your request goes by email to every member of the PNW WSO board, so whoever can help can reply.</p>
         <div class="two">
-          <label for="sh-name">Your name<input id="sh-name" value="Example Coach"></label>
-          <label for="sh-email">Email<input id="sh-email" type="email" value="coach@example.com"></label>
-          <label for="sh-club">Club<input id="sh-club" value="Example Barbell Club"></label>
-          <label for="sh-cert">USAW coaching certification<select id="sh-cert"><option selected>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
-          <label for="sh-event">National event<select id="sh-event"><option>Loading USAW's national events…</option></select></label>
+          <label for="sh-name">Your name<input id="sh-name" autocomplete="name" required></label>
+          <label for="sh-email">Email<input id="sh-email" type="email" autocomplete="email" required></label>
+          <label for="sh-club">Club<input id="sh-club" autocomplete="organization"></label>
+          <label for="sh-cert">USAW coaching certification<select id="sh-cert"><option>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
+          <label for="sh-event">National event<select id="sh-event" required><option>Loading USAW's national events…</option></select></label>
           <label for="sh-coach">Coach you'd like to shadow (optional)<input id="sh-coach" placeholder="Leave blank and the WSO will match you"></label>
         </div>
+        <fieldset class="prefs"><legend>Mentor preferences (optional)</legend>
+          <p class="note" style="margin:0 0 6px">If it matters to you, ask for a mentor who is:</p>
+          <label class="check"><input type="checkbox" name="sh-pref" value="A woman coach"> A woman coach</label><label class="check"><input type="checkbox" name="sh-pref" value="A BIPOC coach"> A BIPOC coach</label><label class="check"><input type="checkbox" name="sh-pref" value="An LGBTQIA+ coach"> An LGBTQIA+ coach</label><label class="check"><input type="checkbox" name="sh-pref" value="A coach experienced with adaptive athletes"> A coach experienced with adaptive athletes</label><label class="check"><input type="checkbox" name="sh-pref" value="A veteran or active-duty coach"> A veteran or active-duty coach</label>
+          <label for="sh-pref-other" style="margin-top:4px">Other preference<input id="sh-pref-other" placeholder="Anything else that would help the match"></label>
+          <p class="note" style="margin:6px 0 0">Preferences are matched when a volunteer coach is available at that event; that isn't always possible.</p>
+        </fieldset>
         <label class="check" for="sh-req"><input id="sh-req" type="checkbox" required> I meet USA Weightlifting's requirements to register as a coach for a national event: a current Individual+ (coach) membership, USAW Level 1, SafeSport, American Development Model (ADM) training, USADA Coach Advantage training and a background check.</label>
-        <label for="sh-why">What you want to learn<textarea id="sh-why" rows="3">Example: running a warm-up room and making attempt changes for two athletes in the same session.</textarea></label>
-        <div class="row"><button class="btn" type="submit">Send request</button><span class="toast" id="shMsg" aria-live="polite"></span></div>
+        <label for="sh-why">What you want to learn<textarea id="sh-why" rows="3" placeholder="For example: running a warm-up room and making attempt changes for two athletes in the same session."></textarea></label>
+        <div class="row"><button class="btn" type="submit">Email my request to the WSO board</button><span class="toast" id="shMsg" aria-live="polite"></span></div>
+        <p class="note" style="margin:0" id="shTo"></p>
       </form>
+      <details class="vol" id="volunteer">
+        <summary>Volunteer to host a shadow coach <span class="chip gold">Draft · optional</span></summary>
+        <form class="mock" id="volForm" novalidate>
+          <p style="margin:0;color:var(--dim);font-size:14px">Experienced PNW coaches attending a national event can offer to have a coach shadow them in the warm-up room. There's no commitment until you and the coach agree sessions once USAW posts the schedule. Your offer goes by email to every member of the PNW WSO board.</p>
+          <div class="two">
+            <label for="vo-name">Your name<input id="vo-name" autocomplete="name" required></label>
+            <label for="vo-email">Email<input id="vo-email" type="email" autocomplete="email" required></label>
+            <label for="vo-club">Club<input id="vo-club" autocomplete="organization"></label>
+            <label for="vo-cert">USAW coaching certification<select id="vo-cert"><option>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
+          </div>
+          <fieldset class="prefs"><legend>National events you're attending</legend><div id="vo-events"><p class="note" style="margin:0">Loading USAW's national events…</p></div></fieldset>
+          <label for="vo-exp">Your national event coaching experience<textarea id="vo-exp" rows="2" placeholder="For example: coached athletes at Nationals and Masters Nationals since 2022"></textarea></label>
+          <fieldset class="prefs"><legend>Matching preferences (optional)</legend>
+            <p class="note" style="margin:0 0 6px">Coaches can ask for a mentor who is one of the following. Tick any that describe you, only if you're happy to be matched on it:</p>
+            <label class="check"><input type="checkbox" name="vo-pref" value="A woman coach"> A woman coach</label><label class="check"><input type="checkbox" name="vo-pref" value="A BIPOC coach"> A BIPOC coach</label><label class="check"><input type="checkbox" name="vo-pref" value="An LGBTQIA+ coach"> An LGBTQIA+ coach</label><label class="check"><input type="checkbox" name="vo-pref" value="A coach experienced with adaptive athletes"> A coach experienced with adaptive athletes</label><label class="check"><input type="checkbox" name="vo-pref" value="A veteran or active-duty coach"> A veteran or active-duty coach</label>
+          </fieldset>
+          <div class="row"><button class="btn" type="submit">Email my offer to the WSO board</button><span class="toast" id="voMsg" aria-live="polite"></span></div>
+        </form>
+      </details>
       <div>
         <h3 style="font-size:16px;margin-bottom:8px">Who can request</h3>
         <p style="margin:0 0 8px;color:var(--dim);font-size:14px;max-width:75ch">Any coach who can register as a coach for a USAW national event. USA Weightlifting requires:</p>
@@ -89,19 +115,20 @@
       </div>
     </div>
     <details class="review" open><summary>Draft notes for the board</summary><dl>
-      <dt>Status</dt><dd>The form isn't connected yet; nothing is sent. It will go to a WSO Google Form like the adaptive opt-in, and contact details stay private.</dd>
+      <dt>How requests are sent</dt><dd>Submitting opens the coach's email app with the request addressed to every WSO representative and athlete rep listed on <a href="https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest" target="_blank" rel="noopener">USAW's Pacific Northwest WSO page</a>, so all board members see it and anyone can respond. The list is re-read from that page every night (<code>data/wso-board.json</code>). A Google Form can replace this later if the board prefers.</dd>
       <dt>Decided</dt><dd><ul>
         <li>Who can request: any coach eligible to register as a coach for a USAW national event, as defined by USA Weightlifting (Individual+ membership, Level 1, SafeSport, ADM training, USADA Coach Advantage and a background check). Requesters confirm this on the form.</li>
         <li>A shadow coach registers themselves as a coach for the event; no athlete entry is needed.</li>
         <li>Shadow coaches pay their own way: travel, lodging and coach registration (free if done early).</li>
         <li>The shadow and the mentor coach agree sessions once USAW posts the schedule.</li>
+        <li>No fixed number of places per event.</li>
+        <li>Coaches may ask for a woman coach or another mentor preference; it's matched when a volunteer coach is available, which isn't always possible.</li>
+        <li>A volunteer form for mentor coaches is drafted on the page but optional.</li>
       </ul></dd>
       <dt>To decide</dt><dd><ul>
-        <li>Who mentors: a volunteer form for experienced coaches, and any minimum standard.</li>
-        <li>Who receives and matches requests, and from which WSO email address.</li>
-        <li>Request deadline (suggested: before free coach registration ends) and places per event.</li>
+        <li>Whether mentor coaches need a minimum standard (for example, having coached at a national event).</li>
+        <li>Request deadline (suggested: before free coach registration ends).</li>
         <li>Ground rules: SafeSport rules around minors, no direct coaching of athletes, a debrief after.</li>
-        <li>Optional demographic questions, which would let the WSO report on USAW's coach metrics.</li>
       </ul></dd>
     </dl></details>
   </div>
@@ -110,6 +137,6 @@
 
 <footer><div class="wrap">This is a draft page under review by the PNW WSO and may change.</div></footer>
 <script src="assets/draft-bar.js?v=20261129"></script>
-<script src="assets/new-pages.js?v=20261129c"></script>
+<script src="assets/new-pages.js?v=20261129d"></script>
 </body>
 </html>
