@@ -16,7 +16,7 @@ USAW national events and PNW WSO local meets for Alaska, Oregon and Washington, 
 Public pages are reached from three menus in the top bar of every page (`assets/site-nav.js`; edit `MENUS` to add or move a page):
 - **Coaches:** `planner.html` (Season planner), `roster.html` (Qualifying tracker), `qualifying-totals.html` (2027 qualifying totals)
 - **Athletes:** `rankings.html`, `season-bests.html`, `outstanding-athletes.html`, `club-standings.html`, `adaptive-results.html`
-- **WSO:** `index.html` (calendar), `referees.html`, `quarterly-update.html` (Quarterly updates: the archive of sent letters)
+- **WSO:** `index.html` (calendar), `referees.html`, `quarterly-update.html` (Quarterly updates: the archive of sent letters), and "Questions? Email the WSO" (mailto:pnw.wso.mira@gmail.com, formerly a calendar top-bar button)
 
 Quarterly letters: each sent letter is saved as its own fixed page (e.g. `quarterly-2026-08.html`, August–October 2026, as written Nov 10, 2026) and listed on `quarterly-update.html`. `quarterly-draft.html` writes the current quarter's letter from the nightly data (`quarterNow` in `data/new-pages.json`; quarters start Feb 1, May 1, Aug 1 and Nov 1) with [bracketed] parts for the board; when a letter is sent, save it as a new fixed page and add it to the archive.
 

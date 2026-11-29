@@ -5,7 +5,8 @@
     ['Coaches', [['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'], ['qualifying-totals.html', '2027 qualifying totals']]],
     ['Athletes', [['rankings.html', 'Rankings'], ['season-bests.html', 'Season bests'], ['outstanding-athletes.html', 'Outstanding athletes'],
                   ['club-standings.html', 'Club standings'], ['adaptive-results.html', 'Adaptive results']]],
-    ['WSO', [['index.html', 'Competition calendar'], ['referees.html', 'Referees & officials'], ['quarterly-update.html', 'Quarterly updates']]]
+    ['WSO', [['index.html', 'Competition calendar'], ['referees.html', 'Referees & officials'], ['quarterly-update.html', 'Quarterly updates'],
+             ['mailto:pnw.wso.mira@gmail.com', 'Questions? Email the WSO']]]
   ];
   var right = document.querySelector('.topbar .topbar-right');
   if (!right || right.querySelector('.nav-menu')) return;
