@@ -26,9 +26,9 @@
     '.draftbar .db-sub a[aria-current="page"]{border-color:#08172A}' +
     '.draftbar .db-sub .db-here{font-size:11px;font-weight:700;color:#7A5B00;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}' +
     '.draftbar a:focus-visible{outline:2px solid #E0B025;outline-offset:2px}' +
-    // phones: each row scrolls sideways, so the bar doesn't push the page down
-    '@media (max-width:640px){.draftbar .db-in{flex-wrap:nowrap;padding-top:7px;padding-bottom:7px;gap:10px}.draftbar .db-label span{display:none}' +
-    '.draftbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));padding-right:16px}.draftbar nav::-webkit-scrollbar{display:none}.draftbar a{padding:7px 12px}.draftbar .db-sub .db-here{display:none}}' +
+    // phones: the label sits on its own line and the pills wrap underneath, so every link is fully visible
+    '@media (max-width:640px){.draftbar .db-in{padding-top:8px;padding-bottom:9px;gap:7px 10px}.draftbar .db-label span{display:none}' +
+    '.draftbar nav{flex:1 1 100%;gap:6px}.draftbar a{padding:6px 11px;font-size:10.5px;letter-spacing:.04em}.draftbar .db-sub .db-here{display:none}}' +
     '@media print{.draftbar{display:none}}';
   document.head.appendChild(css);
 
@@ -39,6 +39,4 @@
   bar.innerHTML = '<div class="db-in"><span class="db-label"><b>Draft pages</b><span>In review, may change</span></span><nav>' +
     DRAFTS.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('') + '</nav></div>';
   top.insertAdjacentElement('afterend', bar);
-  var nav = bar.querySelector('nav'), cur = nav.querySelector('a[aria-current]');
-  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 12;
 })();
