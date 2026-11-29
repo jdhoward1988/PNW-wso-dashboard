@@ -1,5 +1,5 @@
 // Top-bar menus on every page: Coaches, Athletes and WSO, each a short list of the site's public pages.
-// Edit MENUS to add or move a page. (Draft pages are reached from the gold draft bar, assets/draft-bar.js.)
+// Edit MENUS to add or move a page. (Draft pages are in the gold "Drafts" menu, assets/draft-bar.js.)
 (function () {
   var MENUS = [
     ['Coaches', [['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'], ['qualifying-totals.html', '2027 qualifying totals']]],

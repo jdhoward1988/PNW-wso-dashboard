@@ -1,42 +1,58 @@
-// Draft pages bar: a clearly labeled row of links to the pages still in review. It sits under the top bar on
-// every page. To publish a page, add it to MENUS in assets/site-nav.js and remove it from DRAFTS below.
+// Draft pages menu: a gold "Drafts" dropdown in the top bar, right after the "PNW WSO site" button, listing the
+// pages still in review. To publish a page, add it to MENUS in assets/site-nav.js and remove it from DRAFTS below.
 (function () {
   // Pages still in review. Published pages are in the top-bar menus (assets/site-nav.js).
   var DRAFTS = [
     ['coaches.html', 'Coaches section'], ['athletes.html', 'Athletes section'], ['wso.html', 'WSO section'],
     ['shadow.html', 'Coach shadowing'], ['quarterly-draft.html', 'Quarterly update draft']
   ];
-  var top = document.querySelector('.topbar');
-  if (!top || document.querySelector('.draftbar')) return;
+  var right = document.querySelector('.topbar .topbar-right');
+  if (!right || right.querySelector('.draft-menu')) return;
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var css = document.createElement('style');
   css.textContent =
-    '.draftbar{background:#FBF4DE;border-bottom:1px solid #E8D9A6;font-family:Inter,system-ui,sans-serif}' +
-    '.draftbar .db-in{max-width:var(--wrap,1080px);margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}' +
-    '.draftbar .db-label{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#08172A;white-space:nowrap}' +
-    '.draftbar .db-label b{background:#E0B025;color:#08172A;border-radius:999px;padding:3px 9px;letter-spacing:.12em}' +
-    '.draftbar .db-label span{font-weight:600;color:#7A5B00;letter-spacing:.06em;text-transform:none;font-size:12px}' +
-    '.draftbar nav{display:flex;gap:6px;flex-wrap:wrap}' +
-    '.draftbar a{color:#08172A;text-decoration:none;border:1.5px solid #08172A;border-radius:999px;padding:5px 12px;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:transparent}' +
-    '.draftbar a:hover{background:#FFFFFF}' +
-    '.draftbar a[aria-current="page"],.draftbar a.in{background:#08172A;color:#F8F8F8}' +
-    '.draftbar .db-sub{border-top:1px solid #E8D9A6;background:#FDF9EC}' +
-    '.draftbar .db-sub .db-in{padding-top:8px;padding-bottom:8px}' +
-    '.draftbar .db-sub a{border-color:#C9B26A;font-size:10.5px;padding:4px 11px}' +
-    '.draftbar .db-sub a[aria-current="page"]{border-color:#08172A}' +
-    '.draftbar .db-sub .db-here{font-size:11px;font-weight:700;color:#7A5B00;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}' +
-    '.draftbar a:focus-visible{outline:2px solid #E0B025;outline-offset:2px}' +
-    // phones: the label sits on its own line and the pills wrap underneath, so every link is fully visible
-    '@media (max-width:640px){.draftbar .db-in{padding-top:8px;padding-bottom:9px;gap:7px 10px}.draftbar .db-label span{display:none}' +
-    '.draftbar nav{flex:1 1 100%;gap:6px}.draftbar a{padding:6px 11px;font-size:10.5px;letter-spacing:.04em}.draftbar .db-sub .db-here{display:none}}' +
-    '@media print{.draftbar{display:none}}';
+    '.draft-menu{position:relative}' +
+    '.topbar .draft-menu > button{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 11px 9px 13px;cursor:pointer;background:#E0B025;color:#08172A;border:1.5px solid #E0B025;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}' +
+    '.topbar .draft-menu > button:hover,.topbar .draft-menu > button[aria-expanded="true"]{background:#08172A;border-color:#08172A;color:#F8F8F8}' +
+    '.topbar .draft-menu > button.here{border-color:#08172A}' +
+    '.draft-menu > button::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 7px}' +
+    '.draft-menu > button:focus-visible{outline:2px solid #08172A;outline-offset:2px}' +
+    '@media (max-width:640px){.topbar .draft-menu > button{min-height:44px;padding:10px 14px;font-size:12px;letter-spacing:.06em;width:100%}.topbar-right .draft-menu{flex:1 1 40%;min-width:0}}' +
+    '.draft-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:50;min-width:240px;background:#FFFFFF;border:1px solid #CECECD;border-top:4px solid #E0B025;border-radius:12px;box-shadow:0 12px 32px rgba(8,23,42,.16);padding:6px;display:grid}' +
+    '.draft-panel[hidden]{display:none}' +
+    '.draft-panel p{margin:4px 12px 6px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7A5B00}' +
+    '.draft-panel a{display:block;padding:10px 12px;border-radius:8px;color:#08172A;text-decoration:none;font:500 14.5px Inter,system-ui,sans-serif;white-space:nowrap}' +
+    '.draft-panel a:hover,.draft-panel a:focus-visible{background:#FBF4DE;outline:none}' +
+    '.draft-panel a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 #E0B025}' +
+    '@media print{.draft-menu{display:none}}';
   document.head.appendChild(css);
 
-  var bar = document.createElement('div');
-  bar.className = 'draftbar';
-  bar.setAttribute('role', 'navigation');
-  bar.setAttribute('aria-label', 'Draft pages in review');
-  bar.innerHTML = '<div class="db-in"><span class="db-label"><b>Draft pages</b><span>In review, may change</span></span><nav>' +
-    DRAFTS.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : '') + '>' + p[1] + '</a>'; }).join('') + '</nav></div>';
-  top.insertAdjacentElement('afterend', bar);
+  var wrap = document.createElement('div'); wrap.className = 'draft-menu';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Drafts';
+  btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'draftp');
+  btn.setAttribute('aria-label', 'Draft pages in review');
+  var panel = document.createElement('nav'); panel.className = 'draft-panel'; panel.id = 'draftp'; panel.hidden = true;
+  panel.setAttribute('aria-label', 'Draft pages in review');
+  panel.innerHTML = '<p>In review, may change</p>' + DRAFTS.map(function (p) {
+    return '<a href="' + p[0] + '"' + (p[0] === here ? ' aria-current="page"' : '') + '>' + p[1] + '</a>';
+  }).join('');
+  if (DRAFTS.some(function (p) { return p[0] === here; })) btn.classList.add('here');
+  wrap.appendChild(btn); wrap.appendChild(panel);
+
+  // place it right after the "PNW WSO site" button; fall back to the end of the top bar
+  var site = [].filter.call(right.querySelectorAll('a'), function (a) { return /pnwwsoweightlifting\.com/.test(a.href); })[0];
+  if (site && site.parentNode === right) right.insertBefore(wrap, site.nextSibling); else right.appendChild(wrap);
+
+  function close() { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    if (!panel.hidden) { close(); return; }
+    panel.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    panel.style.left = '0px';
+    var r = panel.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8);
+    if (over > 0) panel.style.left = -over + 'px';
+    var a = panel.querySelector('a'); if (e.detail === 0 && a) a.focus();
+  });
+  // capture phase, so clicks on the other top-bar menus (which stop propagation) still close this one
+  document.addEventListener('click', function (e) { if (!panel.hidden && !wrap.contains(e.target)) close(); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
 })();
