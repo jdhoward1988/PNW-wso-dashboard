@@ -428,6 +428,18 @@ if(!has('plAgenda')&&!has('rtList'))rememberTabs();
 }
 // shadow request (preview only, not connected yet)
 if(has('shForm'))document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('shMsg').textContent='This form isn\'t connected yet, so nothing was sent.'});
+// shadow page: each upcoming national event, the last day coach registration is free, and when USAW posts the schedule
+if(has('shEvents'))fetch('data/usaw-national-events.json',{cache:'no-cache'}).then(r=>r.json()).then(U=>{
+ const evs=(U.events||[]).filter(e=>e.start>TODAY).sort((a,b)=>a.start<b.start?-1:1);
+ // USAW: early (free) coach registration ends 2 p.m. MT on the Thursday six weeks before the event starts
+ const freeUntil=e=>{const d=dOf(e.start);d.setDate(d.getDate()-42);while(d.getDay()!==4)d.setDate(d.getDate()-1);return isoD(d)};
+ const sched=e=>{const k=(e.keyDates||[]).find(k=>/preliminary schedule/i.test(k.label))||(e.keyDates||[]).find(k=>/final schedule/i.test(k.label));return k&&k.date?fmtD(k.date):'Not posted yet'};
+ const nm=e=>e.name.replace(/^20\d\d\s+/,'');
+ document.getElementById('shEvents').innerHTML=evs.map(e=>{const f=freeUntil(e),n=daysTo(f);
+  return `<tr><td>${e.eventPage?`<a href="${esc(e.eventPage)}" target="_blank" rel="noopener">${esc(nm(e))}</a>`:esc(nm(e))}<div class="club">${fmtRange(e.start,e.end)} · ${esc((e.location||'').split(' | ')[0].replace(', United States',''))}</div></td><td data-l="Free coach registration until">${n<0?'<span class="empty">Ended; $25 or $50 now</span>':`<b>${fmtD(f)}</b><div class="club">${n===0?'today':plural(n,'day')+' left'}</div>`}</td><td data-l="Schedule released">${sched(e)}</td></tr>`}).join('')||'<tr><td colspan="3" class="empty">No upcoming national events listed by USAW.</td></tr>';
+ const sel=document.getElementById('sh-event');
+ if(sel)sel.innerHTML=evs.map(e=>`<option>${esc(nm(e))} · ${fmtRange(e.start,e.end)}</option>`).join('');
+}).catch(()=>{document.getElementById('shEvents').innerHTML='<tr><td colspan="3" class="empty">USAW\'s national events couldn\'t be loaded. Try again later.</td></tr>';});
 // referees (Sport80's public Referees listing, refreshed daily)
 if(has('refBody')){
  fetch('data/referees.json',{cache:'no-cache'}).then(r=>r.json()).then(R=>{

@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/new-pages.css?v=20261129">
+<link rel="stylesheet" href="assets/new-pages.css?v=20261129b">
 </head>
 <body>
 
@@ -52,23 +52,41 @@
           <label for="sh-email">Email<input id="sh-email" type="email" value="coach@example.com"></label>
           <label for="sh-club">Club<input id="sh-club" value="Example Barbell Club"></label>
           <label for="sh-cert">USAW coaching certification<select id="sh-cert"><option>None yet</option><option selected>Level 1</option><option>Level 2</option><option>Level 3 or higher</option></select></label>
-          <label for="sh-event">National event<select id="sh-event"><option>National Championships &amp; Virus Series 1 · Columbus, OH · Mar 4–7, 2027</option><option>Masters &amp; University Nationals · Richmond, VA · Apr 15–18, 2027</option><option>Youth, Junior &amp; U25 Nationals · Colorado Springs, CO · June 22–27, 2027</option><option>Virus Series 2 · Fort Worth, TX · Sept 9–12, 2027</option><option>Virus Finals · San Juan, PR · Dec 2–5, 2027</option></select></label>
+          <label for="sh-event">National event<select id="sh-event"><option>Loading USAW's national events…</option></select></label>
           <label for="sh-coach">Coach you'd like to shadow (optional)<input id="sh-coach" placeholder="Leave blank and the WSO will match you"></label>
         </div>
         <label for="sh-why">What you want to learn<textarea id="sh-why" rows="3">Example: running a warm-up room and making attempt changes for two athletes in the same session.</textarea></label>
         <div class="row"><button class="btn" type="submit">Send request</button><span class="toast" id="shMsg" aria-live="polite"></span></div>
       </form>
-      <p class="note" style="margin:0">To enter the warm-up area at a USAW national event, a coach must be registered for the event. Coach registration is free until six weeks before the event, then $25, then $50 (USAW 2026 National Event Policies).</p>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:8px">How it works</h3>
+        <ol class="steps">
+          <li><b>Send a request</b> for the national event you want to attend, naming a coach if you have one in mind.</li>
+          <li><b>The WSO passes it on</b> to that coach, or matches you with a volunteer PNW coach attending the event.</li>
+          <li><b>Register yourself as a coach</b> for the event on USAW's event page. You don't need an athlete entered, and coach registration is free until the date below, then $25, then $50.</li>
+          <li><b>Plan sessions together</b> once USAW posts the event schedule: you and the coach agree which sessions you'll shadow.</li>
+          <li><b>Travel and lodging are your own</b>, as is your coach registration.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:8px">Upcoming national events</h3>
+        <div class="tscroll"><table id="shTable"><thead><tr><th>Event</th><th>Free coach registration until</th><th>Schedule released</th></tr></thead><tbody id="shEvents"><tr><td colspan="3" class="empty">Loading USAW's national events…</td></tr></tbody></table></div>
+        <p class="note">USAW's rule: a coach must be registered to enter the warm-up area and field of play. Free (early) coach registration ends at 2 p.m. MT on the Thursday six weeks before the event, regular ($25) four weeks before, and late ($50) runs to the end of the event (2026 National Event Policies). Dates update every night from USAW's event pages.</p>
+      </div>
     </div>
     <details class="review" open><summary>Draft notes for the board</summary><dl>
       <dt>Status</dt><dd>The form isn't connected yet; nothing is sent. It will go to a WSO Google Form like the adaptive opt-in, and contact details stay private.</dd>
-      <dt>To confirm with USAW</dt><dd>Whether a coach can register for a national event, and so enter the warm-up area, without an athlete entered.</dd>
+      <dt>Decided</dt><dd><ul>
+        <li>A shadow coach registers themselves as a coach for the event; no athlete entry is needed.</li>
+        <li>Shadow coaches pay their own way: travel, lodging and coach registration (free if done early).</li>
+        <li>The shadow and the mentor coach agree sessions once USAW posts the schedule.</li>
+      </ul></dd>
       <dt>To decide</dt><dd><ul>
         <li>Who can request: current USAW coach membership, SafeSport and background check, and whether Level 1 is required.</li>
         <li>Who mentors: a volunteer form for experienced coaches, and any minimum standard.</li>
         <li>Who receives and matches requests, and from which WSO email address.</li>
-        <li>Request deadline (suggested: 8 weeks before each event, so matched coaches register free) and places per event.</li>
-        <li>Ground rules (SafeSport rules around minors, no direct coaching of athletes, a debrief after) and costs (own travel, or a WSO grant).</li>
+        <li>Request deadline (suggested: before free coach registration ends) and places per event.</li>
+        <li>Ground rules: SafeSport rules around minors, no direct coaching of athletes, a debrief after.</li>
         <li>Optional demographic questions, which would let the WSO report on USAW's coach metrics.</li>
       </ul></dd>
     </dl></details>
@@ -78,6 +96,6 @@
 
 <footer><div class="wrap">This is a draft page under review by the PNW WSO and may change.</div></footer>
 <script src="assets/draft-bar.js?v=20261129"></script>
-<script src="assets/new-pages.js?v=20261129"></script>
+<script src="assets/new-pages.js?v=20261129b"></script>
 </body>
 </html>

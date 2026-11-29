@@ -214,6 +214,9 @@ button.stat:hover{border-color:var(--ink)}
 button.stat[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--bg-2)}
 .ag.reg::before{background:var(--brand-blue)}
 
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;font-size:14px;color:var(--dim);max-width:75ch}
+.steps b{color:var(--ink)}
+
 /* ---------- section pages (Coaches, Athletes, WSO resources) ---------- */
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .hub-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px 18px 23px;color:var(--ink);text-decoration:none;min-width:0}
@@ -265,6 +268,13 @@ button.stat[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 
   .targets::-webkit-scrollbar{display:none}
   .targets .tgt{flex:0 0 78%;scroll-snap-align:center}
   .plan-bar{margin-inline:-16px;padding-inline:16px}
+  /* shadow page event table: one block per event */
+  #shTable thead{display:none}
+  #shTable tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px 14px;border-bottom:1px solid var(--row)}
+  #shTable tr:last-child{border-bottom:0}
+  #shTable td{padding:0;border:0}
+  #shTable td:first-child{grid-column:1/-1}
+  #shTable td[data-l]::before{content:attr(data-l);display:block;font:600 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
 }
 @media print{
   .topbar,.draftbar,.plan-bar,.review,.ag .act .links,.linkbtn,.filters,.key,footer{display:none!important}
