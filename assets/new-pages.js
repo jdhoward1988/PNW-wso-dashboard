@@ -87,10 +87,6 @@ if(has('qtTable')){
  tabs('qtAdp',k=>{st.adp=k==='1';draw()});draw();
 })();
 }
-if(has('shForm')){
-// shadow request (preview only)
-document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('shMsg').textContent='This form isn\'t connected yet, so nothing was sent.'});
-}
 if(has('recBody')){
 // season bests
 (function(){
@@ -234,6 +230,24 @@ if(has('letter')){
  const text=`PNW WSO Quarterly Update: August–October ${D.season}\n\n`+blocks.map(([t,v],i)=>t==='h'?'\n'+v.toUpperCase():t==='ul'?v.map(x=>'  • '+x).join('\n'):v).join('\n\n').replace(/\n{3,}/g,'\n\n');
  document.getElementById('copyNl').addEventListener('click',()=>{const m=document.getElementById('copyMsg');
   navigator.clipboard.writeText(text).then(()=>m.textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('letter'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Letter selected; copy it manually'});});
+})();
+}
+if(document.querySelector('.hub-grid')){
+// section pages: one live figure per card, from the same nightly data the pages use
+(function(){
+ const put=(k,h)=>{const e=document.querySelector(`[data-stat="${k}"]`);if(e&&h)e.innerHTML=h};
+ const T=qualTargets(D.qt).filter(t=>daysTo(t.close)>=0),n=T[0];
+ if(n)put('nextDeadline',`Next qualifying deadline: <b>${plural(daysTo(n.close),'day')}</b> · ${esc(n.name)}, ${fmtD(n.close)}`);
+ if(D.qt){put('qtCount',`<b>${D.qt.totals.length}</b> totals across ${D.qt.events.length} national events`);put('tracker','Checks every PNW result since <b>Jan 1, '+(D.season-1)+'</b>');}
+ put('shadow','For the 2027 national events · <b>form opening soon</b>');
+ put('lifters',`<b>${D.counts.lifters}</b> ranked PNW lifters from ${D.counts.clubs} clubs`);
+ const nb=Object.values(D.bests.all).filter(Boolean).length;put('bests',`Bests set in <b>${nb}</b> of ${Object.keys(D.bests.all).length} weight classes`);
+ const w=D.overall.W[0],m=D.overall.M[0];if(w&&m)put('best',`Top Q-points: <b>${esc(w.name)}</b> ${w.q.toFixed(1)} · <b>${esc(m.name)}</b> ${m.q.toFixed(1)}`);
+ const c=(D.teams.open.season.A||[])[0];if(c)put('club',`Leading: <b>${esc(tc(c.club))}</b>, ${c.pts} points`);
+ if(D.adaptive)put('adaptive',`<b>${D.adaptive.placings}</b> adaptive placings checked at ${D.adaptive.events.length} national events`);
+ put('letter',`Covers August 1 to <b>${fmtD(D.updated)}</b>`);
+ fetch('data/referees.json',{cache:'no-cache'}).then(r=>r.json()).then(R=>put('refs',`<b>${(R.referees||[]).length}</b> officials in Alaska, Oregon and Washington`)).catch(()=>{});
+ fetch('data/sport80-events.json',{cache:'no-cache'}).then(r=>r.json()).then(S=>{const up=Object.values(S.lists).flat().filter(e=>e.start>=TODAY).sort((a,b)=>a.start<b.start?-1:1)[0];if(up)put('calendar',`Next: <b>${esc(tc(up.name))}</b>, ${fmtD(up.start)}`)}).catch(()=>{});
 })();
 }
 if(has('plAgenda')){
@@ -412,6 +426,8 @@ Promise.all([fetch('data/rankings.json',{cache:'no-cache'}).then(r=>r.json()),fe
 }
 if(!has('plAgenda')&&!has('rtList'))rememberTabs();
 }
+// shadow request (preview only, not connected yet)
+if(has('shForm'))document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('shMsg').textContent='This form isn\'t connected yet, so nothing was sent.'});
 // referees (Sport80's public Referees listing, refreshed daily)
 if(has('refBody')){
  fetch('data/referees.json',{cache:'no-cache'}).then(r=>r.json()).then(R=>{

@@ -214,6 +214,23 @@ button.stat:hover{border-color:var(--ink)}
 button.stat[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--bg-2)}
 .ag.reg::before{background:var(--brand-blue)}
 
+/* ---------- section pages (Coaches, Athletes, WSO resources) ---------- */
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.hub-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px 18px 23px;color:var(--ink);text-decoration:none;min-width:0}
+.hub-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--brand-blue)}
+.hub-card:hover{border-color:var(--ink)}
+.hub-card:hover .hub-go{text-decoration:underline}
+.hub-card.planned{background:var(--bg);border-style:dashed}
+.hub-card.planned::before{background:var(--brand-grey)}
+.hub-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hub-name{font:700 19px var(--display);line-height:1.25}
+.hub-what{font-size:14px;color:var(--dim)}
+.hub-stat{font:600 14px var(--body);color:var(--ink);background:var(--bg-2);border-radius:var(--radius-sm);padding:8px 12px}
+.hub-stat:empty{display:none}
+.hub-stat b{font:700 18px var(--display)}
+.hub-go{margin-top:auto;font:600 12.5px var(--body);color:var(--brand-blue)}
+#hub .note{margin-top:18px;max-width:80ch}
+
 /* wider laptops and desktops get a wider column; 4K screens scale the whole page up */
 @media (min-width:1500px){:root{--wrap:1240px}}
 @media (min-width:2200px){html{zoom:1.25}}
