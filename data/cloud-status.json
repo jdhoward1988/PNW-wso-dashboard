@@ -1,8 +1,8 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "events": {
   "ok": true,
-  "changed": false,
+  "changed": true,
   "counts": {
    "meets": 7,
    "courses": 2,
@@ -36,18 +36,18 @@
  },
  "referees": {
   "ok": true,
-  "changed": false,
-  "nationwide": 733,
-  "pnw": 42,
+  "changed": true,
+  "nationwide": 735,
+  "pnw": 43,
   "by": "state filter",
   "states": {
    "Alaska": 3,
-   "Oregon": 23,
+   "Oregon": 24,
    "Washington": 15
   }
  },
  "sources": {
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "national": {
    "ok": true,
    "changed": false,
@@ -65,7 +65,7 @@
   }
  },
  "results": {
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "ok": true,
   "lifters": 544,
   "results": 1744,
@@ -74,7 +74,7 @@
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-11-29",
+  "checked": "2026-11-30",
   "ok": true,
   "count": 925,
   "changed": 0,
