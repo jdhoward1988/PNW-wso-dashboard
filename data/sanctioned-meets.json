@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-30",
- "hash": "e3919fe3d79fa387",
- "lastChanged": "2026-11-05",
+ "checked": "2026-12-01",
+ "hash": "fea1b9b7e3dda644",
+ "lastChanged": "2026-12-01",
  "source": "https://docs.google.com/spreadsheets/d/1TKmTIMT-Hm0bQHlxFZ7ZC_g9FJgRmO_wdLdfOiTQyl4/edit#gid=0",
  "title": "Pacific Northwest Weightlifting State Organization Regional Sanctioned Meet List",
  "header": [
@@ -13,28 +13,21 @@
  ],
  "rows": [
   {
-   "MEET DATE": "10/31/2026",
-   "NAME OF EVENT": "Nightmare on the Platform",
-   "EVENT LOCATION": "Bellingham Weightlifting Club",
-   "ORGANIZER CONTACT": "Ryan Belsito",
+   "MEET DATE": "12/5/26",
+   "NAME OF EVENT": "Iron Duck Open",
+   "EVENT LOCATION": "UO Recreation Center",
+   "ORGANIZER CONTACT": "Katelyn Guerra",
    "EVENT INFO": "Contact meet director"
   },
   {
-   "MEET DATE": "11/22/2026",
-   "NAME OF EVENT": "Valley Strength Harvest Strength Classic",
-   "EVENT LOCATION": "Harvest Valley CrossFit",
-   "ORGANIZER CONTACT": "Sarah Sarff",
-   "EVENT INFO": "More info at USAW"
-  },
-  {
-   "MEET DATE": "1/23-1/24/26",
+   "MEET DATE": "1/23-1/24/27",
    "NAME OF EVENT": "Winter Lifting-Land 2027",
    "EVENT LOCATION": "Pilchuck CrossFit",
    "ORGANIZER CONTACT": "Kimberly Andrew",
    "EVENT INFO": "Contact meet director"
   },
   {
-   "MEET DATE": "1/23/2026",
+   "MEET DATE": "1/23/2027",
    "NAME OF EVENT": "2027 Third Pull",
    "EVENT LOCATION": "CrossFit Wilsonville",
    "ORGANIZER CONTACT": "EJ",
@@ -52,6 +45,34 @@
    "NAME OF EVENT": "Seattle Barbell Classic",
    "EVENT LOCATION": "Foundation CrossFit",
    "ORGANIZER CONTACT": "Tony Lau",
+   "EVENT INFO": "Contact meet director"
+  },
+  {
+   "MEET DATE": "3/13/2027",
+   "NAME OF EVENT": "Ironside Cold Iron Classic II",
+   "EVENT LOCATION": "Ironside Weightlifting",
+   "ORGANIZER CONTACT": "Gretchen Stolte",
+   "EVENT INFO": "More info at USAW here"
+  },
+  {
+   "MEET DATE": "5/15-5/16/2027",
+   "NAME OF EVENT": "Paramount Grand Prix",
+   "EVENT LOCATION": "Paramount Barbell",
+   "ORGANIZER CONTACT": "Kayla Jones",
+   "EVENT INFO": "Contact meet director"
+  },
+  {
+   "MEET DATE": "OCT TBD 2027",
+   "NAME OF EVENT": "Pacific Northwest Regional Champs",
+   "EVENT LOCATION": "TBD, PNW",
+   "ORGANIZER CONTACT": "TBD -",
+   "EVENT INFO": "Contact PNW Council"
+  },
+  {
+   "MEET DATE": "11/6/2027",
+   "NAME OF EVENT": "Paramount Playoffs",
+   "EVENT LOCATION": "Paramount Barbell",
+   "ORGANIZER CONTACT": "Kayla Jones",
    "EVENT INFO": "Contact meet director"
   }
  ]
