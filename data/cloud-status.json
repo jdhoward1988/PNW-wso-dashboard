@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-01",
+ "checked": "2026-12-03",
  "events": {
   "ok": true,
-  "changed": true,
+  "changed": false,
   "counts": {
    "meets": 8,
    "courses": 2,
@@ -37,17 +37,17 @@
  "referees": {
   "ok": true,
   "changed": true,
-  "nationwide": 738,
-  "pnw": 44,
+  "nationwide": 735,
+  "pnw": 43,
   "by": "state filter",
   "states": {
    "Alaska": 3,
    "Oregon": 24,
-   "Washington": 16
+   "Washington": 15
   }
  },
  "sources": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "national": {
    "ok": true,
    "changed": false,
@@ -55,7 +55,7 @@
   },
   "sanctionedSheet": {
    "ok": true,
-   "changed": true,
+   "changed": false,
    "count": 9
   },
   "wsoBoard": {
@@ -65,16 +65,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "ok": true,
   "lifters": 544,
   "results": 1744,
-  "reread": 80,
+  "reread": 71,
   "failed": 0,
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-01",
+  "checked": "2026-12-03",
   "ok": true,
   "count": 925,
   "changed": 0,
