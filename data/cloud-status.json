@@ -1,27 +1,20 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "events": {
   "ok": true,
-  "changed": false,
+  "changed": true,
   "counts": {
-   "meets": 8,
+   "meets": 7,
    "courses": 2,
    "camps": 1
   },
-  "unlisted": [
-   {
-    "id": 15193,
-    "name": "Iron Duck Open",
-    "start": "2026-12-05",
-    "pageLive": true
-   }
-  ],
+  "unlisted": [],
   "newlyUnlisted": []
  },
  "rankings": {
   "ok": true,
-  "pnwChanged": false,
-  "result": "OK: 604 Open results + 60 youth results in 4 age groups, 83 clubs, season 2026"
+  "pnwChanged": true,
+  "result": "OK: 606 Open results + 60 youth results in 4 age groups, 83 clubs, season 2026"
  },
  "adaptive": {
   "ok": true,
@@ -37,7 +30,7 @@
  "referees": {
   "ok": true,
   "changed": false,
-  "nationwide": 734,
+  "nationwide": 735,
   "pnw": 43,
   "by": "state filter",
   "states": {
@@ -47,7 +40,7 @@
   }
  },
  "sources": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "national": {
    "ok": true,
    "changed": false,
@@ -65,16 +58,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "ok": true,
-  "lifters": 544,
-  "results": 1744,
-  "reread": 79,
+  "lifters": 546,
+  "results": 1749,
+  "reread": 78,
   "failed": 0,
-  "recentlyLifted": 0
+  "recentlyLifted": 1
  },
  "qualifying": {
-  "checked": "2026-12-05",
+  "checked": "2026-12-06",
   "ok": true,
   "count": 925,
   "changed": 0,
