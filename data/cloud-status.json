@@ -1,19 +1,28 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "events": {
   "ok": true,
   "changed": true,
   "counts": {
    "meets": 7,
-   "courses": 2,
+   "courses": 1,
    "camps": 1
   },
-  "unlisted": [],
-  "newlyUnlisted": []
+  "unlisted": [
+   {
+    "id": 15067,
+    "name": "LEVEL 1 - FEDERAL WAY, WA",
+    "start": "2026-12-13",
+    "pageLive": true
+   }
+  ],
+  "newlyUnlisted": [
+   15067
+  ]
  },
  "rankings": {
   "ok": true,
-  "pnwChanged": true,
+  "pnwChanged": false,
   "result": "OK: 606 Open results + 60 youth results in 4 age groups, 83 clubs, season 2026"
  },
  "adaptive": {
@@ -40,11 +49,11 @@
   }
  },
  "sources": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "national": {
    "ok": true,
-   "changed": false,
-   "count": 6
+   "changed": true,
+   "count": 5
   },
   "sanctionedSheet": {
    "ok": true,
@@ -58,16 +67,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "ok": true,
   "lifters": 546,
   "results": 1749,
-  "reread": 78,
+  "reread": 73,
   "failed": 0,
-  "recentlyLifted": 1
+  "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "ok": true,
   "count": 925,
   "changed": 0,
