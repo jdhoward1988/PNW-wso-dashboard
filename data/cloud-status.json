@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "events": {
   "ok": true,
-  "changed": true,
+  "changed": false,
   "counts": {
    "meets": 7,
    "courses": 1,
@@ -16,9 +16,7 @@
     "pageLive": true
    }
   ],
-  "newlyUnlisted": [
-   15067
-  ]
+  "newlyUnlisted": []
  },
  "rankings": {
   "ok": true,
@@ -39,7 +37,7 @@
  "referees": {
   "ok": true,
   "changed": false,
-  "nationwide": 735,
+  "nationwide": 736,
   "pnw": 43,
   "by": "state filter",
   "states": {
@@ -49,10 +47,10 @@
   }
  },
  "sources": {
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "national": {
    "ok": true,
-   "changed": true,
+   "changed": false,
    "count": 5
   },
   "sanctionedSheet": {
@@ -67,16 +65,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "ok": true,
   "lifters": 546,
   "results": 1749,
-  "reread": 73,
+  "reread": 80,
   "failed": 0,
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-07",
+  "checked": "2026-12-08",
   "ok": true,
   "count": 925,
   "changed": 0,
