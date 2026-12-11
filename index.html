@@ -938,8 +938,11 @@
   // fade, then drop off after ~2 weeks, matching the calendar.
   // Once a proposed meet is sanctioned and added to the calendar above, drop it from this list
   // so it isn't shown twice. A match needs the same event name (ignoring case, punctuation, years
-  // and generic words like "meet") and a calendar date within ~2 months of the planned date,
-  // since the sanctioned date often moves a little (e.g. May 8 proposed -> May 15 sanctioned).
+  // and generic words like "meet") and a calendar date within ~6 months of the planned date,
+  // since the sanctioned date can move (e.g. May 8 proposed -> May 15 sanctioned, or Paramount
+  // Playoffs: Aug 14 proposed -> Nov 6 sanctioned). A calendar row that's already over doesn't
+  // count for a planned meet that's still ahead, so last year's edition of a yearly meet never
+  // hides next year's.
   // Organizers' sheet can also hide a row: put Sanctioned / Hide / Remove / Cancelled in a
   // "Status" column.
   const GENERIC = new Set(['the','a','an','and','of','at','meet','event','annual','wso','usaw','pnw']);
@@ -954,9 +957,11 @@
   const calendarEvents = [...document.querySelectorAll('.timeline .event-row[data-tier="local"], .timeline .event-row[data-tier="national"]')]
     .map(row => ({ name: (row.querySelector('.ev-name') || {}).textContent || '', time: new Date(row.dataset.start + 'T12:00:00').getTime() }))
     .filter(e => e.name && !isNaN(e.time));
-  const MATCH_WINDOW_MS = 62 * 24 * 3600 * 1000;
+  const MATCH_WINDOW_MS = 183 * 24 * 3600 * 1000;
   function officialMatch(name, time) {
-    return calendarEvents.find(e => sameName(name, e.name) && (time === Infinity || Math.abs(e.time - time) <= MATCH_WINDOW_MS));
+    const recent = Date.now() - TWO_WEEKS_MS;
+    return calendarEvents.find(e => sameName(name, e.name) &&
+      (time === Infinity || (Math.abs(e.time - time) <= MATCH_WINDOW_MS && !(e.time < recent && time >= recent))));
   }
 
   function renderInterestRows(rowsData) {
