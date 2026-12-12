@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "events": {
   "ok": true,
   "changed": false,
@@ -20,7 +20,7 @@
  },
  "rankings": {
   "ok": true,
-  "pnwChanged": true,
+  "pnwChanged": false,
   "result": "OK: 611 Open results + 60 youth results in 4 age groups, 83 clubs, season 2026"
  },
  "adaptive": {
@@ -37,7 +37,7 @@
  "referees": {
   "ok": true,
   "changed": false,
-  "nationwide": 736,
+  "nationwide": 733,
   "pnw": 43,
   "by": "state filter",
   "states": {
@@ -47,7 +47,7 @@
   }
  },
  "sources": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "national": {
    "ok": true,
    "changed": false,
@@ -65,16 +65,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "ok": true,
   "lifters": 547,
   "results": 1823,
-  "reread": 133,
+  "reread": 80,
   "failed": 0,
-  "recentlyLifted": 29
+  "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "ok": true,
   "count": 925,
   "changed": 0,
