@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-13",
  "events": {
   "ok": true,
   "changed": false,
@@ -47,7 +47,7 @@
   }
  },
  "sources": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "national": {
    "ok": true,
    "changed": false,
@@ -65,16 +65,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "ok": true,
   "lifters": 547,
   "results": 1824,
-  "reread": 80,
+  "reread": 75,
   "failed": 0,
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-12",
+  "checked": "2026-12-13",
   "ok": true,
   "count": 925,
   "changed": 0,
