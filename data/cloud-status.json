@@ -1,21 +1,14 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "events": {
   "ok": true,
-  "changed": false,
+  "changed": true,
   "counts": {
    "meets": 7,
    "courses": 1,
    "camps": 1
   },
-  "unlisted": [
-   {
-    "id": 15067,
-    "name": "LEVEL 1 - FEDERAL WAY, WA",
-    "start": "2026-12-13",
-    "pageLive": true
-   }
-  ],
+  "unlisted": [],
   "newlyUnlisted": []
  },
  "rankings": {
@@ -37,7 +30,7 @@
  "referees": {
   "ok": true,
   "changed": false,
-  "nationwide": 732,
+  "nationwide": 730,
   "pnw": 43,
   "by": "state filter",
   "states": {
@@ -47,7 +40,7 @@
   }
  },
  "sources": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "national": {
    "ok": true,
    "changed": false,
@@ -65,16 +58,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "ok": true,
   "lifters": 547,
-  "results": 1824,
-  "reread": 75,
+  "results": 1825,
+  "reread": 73,
   "failed": 0,
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "ok": true,
   "count": 925,
   "changed": 0,
