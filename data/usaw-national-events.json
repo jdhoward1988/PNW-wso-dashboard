@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-16",
- "hash": "d69863bfd6a61107",
- "lastChanged": "2026-12-07",
+ "checked": "2026-12-17",
+ "hash": "7ae79cbeae0898c3",
+ "lastChanged": "2026-12-17",
  "source": "https://www.usaweightlifting.org/national-events",
  "finalUrl": "https://www.usaweightlifting.org/national-events",
  "events": [
@@ -29,6 +29,12 @@
      "text": "Nov. 10, 2026",
      "date": "2026-11-10",
      "end": "2026-11-10"
+    },
+    {
+     "label": "Preliminary top-12 rankings",
+     "text": "January 5, 2027: The preliminary top-12 rankings for the National Championships are released. Only registered athletes will be ranked! Updated rankings will be released every two weeks afterward until registration closes.",
+     "date": "2027-01-05",
+     "end": "2027-01-05"
     },
     {
      "label": "Registration Closes",
