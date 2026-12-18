@@ -1,6 +1,6 @@
 {
  "source": "Sport80 public widgets (1 = Meets, 2 = Courses, 3 = Camps/Speaker Series), upcoming events located in Alaska, Oregon or Washington",
- "updated": "2026-12-14",
+ "updated": "2026-12-18",
  "lists": {
   "meets": [
    {
@@ -24,7 +24,7 @@
    },
    {
     "id": 15075,
-    "name": "2027 Third Pul",
+    "name": "2027 Third Pull",
     "start": "2027-01-23",
     "end": "2027-01-23",
     "city": "Wilsonville",
