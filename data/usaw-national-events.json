@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-18",
- "hash": "7ae79cbeae0898c3",
- "lastChanged": "2026-12-17",
+ "checked": "2026-12-19",
+ "hash": "a47a6693574cfdd7",
+ "lastChanged": "2026-12-19",
  "source": "https://www.usaweightlifting.org/national-events",
  "finalUrl": "https://www.usaweightlifting.org/national-events",
  "events": [
@@ -251,30 +251,6 @@
      "text": "TBA",
      "date": null,
      "end": null
-    },
-    {
-     "label": "Registration Opens",
-     "text": "January 1, 2027 - 2:00 p.m. MT",
-     "date": "2027-01-01",
-     "end": "2027-01-01"
-    },
-    {
-     "label": "Early Bird Registration ($145) Closes",
-     "text": "October 21, 2027 - 2:00 p.m. MT",
-     "date": "2027-10-21",
-     "end": "2027-10-21"
-    },
-    {
-     "label": "Regular Registration ($175) Closes",
-     "text": "November 4, 2027 - 2:00 p.m. MT",
-     "date": "2027-11-04",
-     "end": "2027-11-04"
-    },
-    {
-     "label": "Late Registration ($375) Closes",
-     "text": "November 18, 2027 - 2:00 p.m. MT",
-     "date": "2027-11-18",
-     "end": "2027-11-18"
     },
     {
      "label": "Preliminary Schedule Released",
