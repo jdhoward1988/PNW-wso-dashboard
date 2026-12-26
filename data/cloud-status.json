@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "events": {
   "ok": true,
   "changed": false,
@@ -29,7 +29,7 @@
  },
  "referees": {
   "ok": true,
-  "changed": true,
+  "changed": false,
   "nationwide": 729,
   "pnw": 43,
   "by": "state filter",
@@ -40,7 +40,7 @@
   }
  },
  "sources": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "national": {
    "ok": true,
    "changed": false,
@@ -58,7 +58,7 @@
   }
  },
  "results": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "ok": true,
   "lifters": 548,
   "results": 1830,
@@ -67,7 +67,7 @@
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "ok": true,
   "count": 925,
   "changed": 0,
