@@ -3,8 +3,7 @@
 (function () {
   // Pages still in review. Published pages are in the top-bar menus (assets/site-nav.js).
   var DRAFTS = [
-    ['coaches.html', 'Coaches section'], ['athletes.html', 'Athletes section'], ['wso.html', 'WSO section'],
-    ['shadow.html', 'Coach shadowing'], ['quarterly-draft.html', 'Quarterly update draft']
+    ['wso.html', 'WSO section'], ['quarterly-draft.html', 'Quarterly update draft']
   ];
   var right = document.querySelector('.topbar .topbar-right');
   if (!right || right.querySelector('.draft-menu')) return;

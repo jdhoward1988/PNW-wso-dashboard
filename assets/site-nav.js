@@ -2,8 +2,9 @@
 // Edit MENUS to add or move a page. (Draft pages are in the gold "Drafts" menu, assets/draft-bar.js.)
 (function () {
   var MENUS = [
-    ['Coaches', [['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'], ['qualifying-totals.html', '2027 qualifying totals']]],
-    ['Athletes', [['rankings.html', 'Rankings'], ['season-bests.html', 'Season bests'], ['outstanding-athletes.html', 'Outstanding athletes'],
+    ['Coaches', [['coaches.html', 'Coaches overview'], ['planner.html', 'Season planner'], ['roster.html', 'Qualifying tracker'], ['qualifying-totals.html', '2027 qualifying totals'],
+                 ['shadow.html', 'Coach shadowing']]],
+    ['Athletes', [['athletes.html', 'Athletes overview'], ['rankings.html', 'Rankings'], ['season-bests.html', 'Season bests'], ['outstanding-athletes.html', 'Outstanding athletes'],
                   ['club-standings.html', 'Club standings'], ['adaptive-results.html', 'Adaptive results']]],
     ['WSO', [['index.html', 'Competition calendar'], ['referees.html', 'Referees & officials'], ['quarterly-update.html', 'Quarterly updates'],
              ['mailto:pnw.wso.mira@gmail.com', 'Questions? Email the WSO']]]
