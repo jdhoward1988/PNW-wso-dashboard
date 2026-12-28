@@ -1,0 +1,4 @@
+{
+ "about": "Who receives coach shadowing requests and volunteer offers from shadow.html. Each entry: {\"name\": \"...\", \"email\": \"...\"}. Leave the list empty to send them to everyone in data/wso-board.json. This file is public.",
+ "recipients": []
+}
