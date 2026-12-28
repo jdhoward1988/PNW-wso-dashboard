@@ -220,7 +220,7 @@ if(has('letter')){
    ['h','How you can help'],
    ['ul',['Planning a meet? Add it to the calendar so lifters can plan around it.','Coaches can ask to shadow an experienced PNW coach at a 2027 national event.']],
    ['p','Thanks for lifting, coaching and hosting in the PNW.'],
-   ['p','Jacob Howard\nPNW WSO Board\n[contact email]'],
+   ['p','Jacob Howard\nPNW WSO Board\njdhoward1988@gmail.com\npnw.wso.mira@gmail.com'],
   ];
   const html=blocks.map(([t,v])=>t==='h'?`<h4>${esc(v)}</h4>`:t==='ul'?`<ul>${v.map(x=>`<li>${esc(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</li>`).join('')}</ul>`:`<p>${esc(v).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>').replace(/\n/g,'<br>')}</p>`).join('');
   document.getElementById('letter').innerHTML=`<p class="lt-sub">PNW WSO Quarterly Update · ${QN} ${crosses?`${y}–${String(y+1).slice(2)}`:y}</p>`+html;
@@ -450,25 +450,26 @@ if(has('shForm')){
   document.getElementById(msgId).textContent=`Your email app should open with this addressed to ${toBoard?`the ${TO.length} WSO board members`:TO.map(m=>m.name).join(', ')}. Send it from there.`;
  };
  const need=(ids,msgId)=>{for(const id of ids){const e=document.getElementById(id);const bad=e.type==='checkbox'?!e.checked:(!e.value.trim()||(e.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())));
-  if(bad){document.getElementById(msgId).textContent=e.type==='checkbox'?'Please confirm you meet USA Weightlifting\'s national event coach requirements.':`Please fill in ${(e.closest('label')||{}).firstChild?.textContent?.trim().toLowerCase()||'this field'}.`;e.focus();return false;}}return true;};
+  if(bad){document.getElementById(msgId).textContent=e.type==='checkbox'?({'sh-req':'Please confirm you meet USA Weightlifting\'s national event coach requirements.','vo-req':'Please confirm you have coached at one or more national events.'}[id]||'Please agree to the ground rules.'):`Please fill in ${(e.closest('label')||{}).firstChild?.textContent?.trim().toLowerCase()||'this field'}.`;e.focus();return false;}}return true;};
  const list=(f,k)=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>r.json()).then(d=>(d[k]||[]).filter(m=>m.email));
  list('shadow-recipients','recipients').then(R=>{if(R.length){TO=R;toBoard=false;return;}return list('wso-board','members').then(B=>{TO=B;});}).then(()=>{
   const names=TO.map(m=>esc(m.name)).join(', '),t=toBoard?`Goes to the PNW WSO board as listed by USA Weightlifting: ${names}.`:`Goes to ${names} at the PNW WSO.`;
   ['shTo','voTo'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=t;});}).catch(()=>{});
  document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();
-  if(!need(['sh-name','sh-email','sh-req'],'shMsg'))return;
+  if(!need(['sh-name','sh-email','sh-req','sh-rules'],'shMsg'))return;
+  if(!v('sh-event')){document.getElementById('shMsg').textContent='No national event is open for requests right now.';return;}
   const prefs=ticked('sh-pref').concat(v('sh-pref-other')?[v('sh-pref-other')]:[]);
   send(`Coach shadow request: ${v('sh-event').split(' · ')[0]}`,[
    'Hello PNW WSO,','',`I'd like to shadow a coach at ${v('sh-event')}.`,'',
    `Name: ${v('sh-name')}`,`Email: ${v('sh-email')}`,`Club: ${v('sh-club')||'—'}`,`USAW certification: ${v('sh-cert')}`,
    `Coach I'd like to shadow: ${v('sh-coach')||'No preference, please match me'}`,
    `Mentor preferences: ${prefs.length?prefs.join('; '):'None'} (I understand these depend on coach availability)`,
-   'I meet USA Weightlifting\'s requirements to register as a coach for a national event (Individual+ membership, Level 1, SafeSport, ADM, USADA Coach Advantage, background check).','',
+   'I meet USA Weightlifting\'s requirements to register as a coach for a national event (Individual+ membership, Level 1, SafeSport, ADM, USADA Coach Advantage, background check), and I agree to the shadowing ground rules.','',
    'What I want to learn:',v('sh-why')||'—','',
    'I\'ll register myself as a coach for the event and cover my own travel. Sent from the PNW WSO coach shadowing page.'],'shMsg');});
  const vf=document.getElementById('volForm');
  if(vf){const to=document.createElement('p');to.className='note';to.style.margin='0';to.id='voTo';vf.appendChild(to);
-  vf.addEventListener('submit',e=>{e.preventDefault();if(!need(['vo-name','vo-email'],'voMsg'))return;
+  vf.addEventListener('submit',e=>{e.preventDefault();if(!need(['vo-name','vo-email','vo-req','vo-rules'],'voMsg'))return;
    const evs=ticked('vo-event');if(!evs.length){document.getElementById('voMsg').textContent='Please tick at least one event you\'re attending.';return;}
    const prefs=ticked('vo-pref');
    send('Coach shadowing: volunteer to host',[
@@ -476,7 +477,7 @@ if(has('shForm')){
     `Name: ${v('vo-name')}`,`Email: ${v('vo-email')}`,`Club: ${v('vo-club')||'—'}`,`USAW certification: ${v('vo-cert')}`,'',
     'Events I\'m attending:',...evs.map(x=>'- '+x),'',
     'National event coaching experience:',v('vo-exp')||'—','',
-    `Happy to be matched as: ${prefs.length?prefs.join('; '):'(not shared)'}`,'',
+    `Happy to be matched as: ${prefs.length?prefs.join('; '):'(not shared)'}`,'I have coached at one or more national events, and I agree to the shadowing ground rules.','',
     'Sent from the PNW WSO coach shadowing page.'],'voMsg');});}
 }
 // shadow page: each upcoming national event, the last day coach registration is free, and when USAW posts the schedule
@@ -487,9 +488,10 @@ if(has('shEvents'))fetch('data/usaw-national-events.json',{cache:'no-cache'}).th
  const sched=e=>{const k=(e.keyDates||[]).find(k=>/preliminary schedule/i.test(k.label))||(e.keyDates||[]).find(k=>/final schedule/i.test(k.label));return k&&k.date?fmtD(k.date):'Not posted yet'};
  const nm=e=>e.name.replace(/^20\d\d\s+/,'');
  document.getElementById('shEvents').innerHTML=evs.map(e=>{const f=freeUntil(e),n=daysTo(f);
-  return `<tr><td>${e.eventPage?`<a href="${esc(e.eventPage)}" target="_blank" rel="noopener">${esc(nm(e))}</a>`:esc(nm(e))}<div class="club">${fmtRange(e.start,e.end)} · ${esc((e.location||'').split(' | ')[0].replace(', United States',''))}</div></td><td data-l="Free coach registration until">${n<0?'<span class="empty">Ended; $25 or $50 now</span>':`<b>${fmtD(f)}</b><div class="club">${n===0?'today':plural(n,'day')+' left'}</div>`}</td><td data-l="Schedule released">${sched(e)}</td></tr>`}).join('')||'<tr><td colspan="3" class="empty">No upcoming national events listed by USAW.</td></tr>';
+  return `<tr><td>${e.eventPage?`<a href="${esc(e.eventPage)}" target="_blank" rel="noopener">${esc(nm(e))}</a>`:esc(nm(e))}<div class="club">${fmtRange(e.start,e.end)} · ${esc((e.location||'').split(' | ')[0].replace(', United States',''))}</div></td><td data-l="Requests and free coach registration close">${n<0?'<span class="empty">Closed; coach registration is now $25 or $50</span>':`<b>${fmtD(f)}</b><div class="club">${n===0?'today':plural(n,'day')+' left'}</div>`}</td><td data-l="Schedule released">${sched(e)}</td></tr>`}).join('')||'<tr><td colspan="3" class="empty">No upcoming national events listed by USAW.</td></tr>';
  const sel=document.getElementById('sh-event');
- if(sel)sel.innerHTML=evs.map(e=>`<option>${esc(nm(e))} · ${fmtRange(e.start,e.end)}</option>`).join('');
+ // requests close when free coach registration ends
+ if(sel)sel.innerHTML=evs.filter(e=>daysTo(freeUntil(e))>=0).map(e=>`<option>${esc(nm(e))} · ${fmtRange(e.start,e.end)}</option>`).join('')||'<option value="">No events open for requests right now</option>';
  const vo=document.getElementById('vo-events');
  if(vo)vo.innerHTML=evs.map(e=>`<label class="check"><input type="checkbox" name="vo-event" value="${esc(nm(e))} (${fmtRange(e.start,e.end)})"> ${esc(nm(e))} · ${fmtRange(e.start,e.end)}</label>`).join('');
 }).catch(()=>{document.getElementById('shEvents').innerHTML='<tr><td colspan="3" class="empty">USAW\'s national events couldn\'t be loaded. Try again later.</td></tr>';});

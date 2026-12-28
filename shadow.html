@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>PNW WSO coach shadowing (draft)</title>
+<title>PNW WSO coach shadowing</title>
 <meta name="description" content="Ask to shadow an experienced PNW weightlifting coach in the warm-up room at a 2027 USA Weightlifting national event.">
-<meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/pnw-wso-mark-64.png">
 <link rel="apple-touch-icon" href="assets/pnw-wso-mark-180.png">
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,7 +34,7 @@
 </div>
 
 <div class="hero"><div class="wrap">
-  <div class="eyebrow"><span class="tag">Draft</span><span>PNW WSO · for coaches</span><span id="pgUpdated"></span></div>
+  <div class="eyebrow"><span>PNW WSO · for coaches</span><span id="pgUpdated"></span></div>
   <h1>Coach shadowing</h1>
   <p class="sub">Learn warm-up room timing and attempt management by shadowing an experienced PNW coach at a 2027 national event. The WSO matches each request with a volunteer coach.</p>
 </div></div>
@@ -62,14 +61,15 @@
           <p class="note" style="margin:6px 0 0">Preferences are matched when a volunteer coach is available at that event; that isn't always possible.</p>
         </fieldset>
         <label class="check" for="sh-req"><input id="sh-req" type="checkbox" required> I meet USA Weightlifting's requirements to register as a coach for a national event: a current Individual+ (coach) membership, USAW Level 1, SafeSport, American Development Model (ADM) training, USADA Coach Advantage training and a background check.</label>
+        <label class="check" for="sh-rules"><input id="sh-rules" type="checkbox" required> I agree to the ground rules on this page.</label>
         <label for="sh-why">What you want to learn<textarea id="sh-why" rows="3" placeholder="For example: running a warm-up room and making attempt changes for two athletes in the same session."></textarea></label>
         <div class="row"><button class="btn" type="submit">Email my request to the WSO</button><span class="toast" id="shMsg" aria-live="polite"></span></div>
         <p class="note" style="margin:0" id="shTo"></p>
       </form>
       <details class="vol" id="volunteer">
-        <summary>Volunteer to host a shadow coach <span class="chip gold">Draft · optional</span></summary>
+        <summary>Volunteer to host a shadow coach <span class="chip">Open or close form</span></summary>
         <form class="mock" id="volForm" novalidate>
-          <p style="margin:0;color:var(--dim);font-size:14px">Experienced PNW coaches attending a national event can offer to have a coach shadow them in the warm-up room. There's no commitment until you and the coach agree sessions once USAW posts the schedule. Your offer goes by email to the PNW WSO.</p>
+          <p style="margin:0;color:var(--dim);font-size:14px">PNW coaches who have coached at one or more national events can offer to have a coach shadow them in the warm-up room. There's no commitment until you and the coach agree sessions once USAW posts the schedule. Your offer goes by email to the PNW WSO.</p>
           <div class="two">
             <label for="vo-name">Your name<input id="vo-name" autocomplete="name" required></label>
             <label for="vo-email">Email<input id="vo-email" type="email" autocomplete="email" required></label>
@@ -82,6 +82,8 @@
             <p class="note" style="margin:0 0 6px">Coaches can ask for a mentor who is one of the following. Tick any that describe you, only if you're happy to be matched on it:</p>
             <label class="check"><input type="checkbox" name="vo-pref" value="A woman coach"> A woman coach</label><label class="check"><input type="checkbox" name="vo-pref" value="A BIPOC coach"> A BIPOC coach</label><label class="check"><input type="checkbox" name="vo-pref" value="An LGBTQIA+ coach"> An LGBTQIA+ coach</label><label class="check"><input type="checkbox" name="vo-pref" value="A coach experienced with adaptive athletes"> A coach experienced with adaptive athletes</label><label class="check"><input type="checkbox" name="vo-pref" value="A veteran or active-duty coach"> A veteran or active-duty coach</label>
           </fieldset>
+          <label class="check" for="vo-req"><input id="vo-req" type="checkbox" required> I have coached at one or more national events.</label>
+          <label class="check" for="vo-rules"><input id="vo-rules" type="checkbox" required> I agree to the ground rules on this page.</label>
           <div class="row"><button class="btn" type="submit">Email my offer to the WSO</button><span class="toast" id="voMsg" aria-live="polite"></span></div>
         </form>
       </details>
@@ -101,7 +103,7 @@
       <div>
         <h3 style="font-size:16px;margin-bottom:8px">How it works</h3>
         <ol class="steps">
-          <li><b>Send a request</b> for the national event you want to attend, naming a coach if you have one in mind.</li>
+          <li><b>Send a request</b> for the national event you want to attend, naming a coach if you have one in mind. Requests close when free coach registration ends.</li>
           <li><b>The WSO passes it on</b> to that coach, or matches you with a volunteer PNW coach attending the event.</li>
           <li><b>Register yourself as a coach</b> for the event on USAW's event page. You don't need an athlete entered, and coach registration is free until the date below, then $25, then $50.</li>
           <li><b>Plan sessions together</b> once USAW posts the event schedule: you and the coach agree which sessions you'll shadow.</li>
@@ -109,35 +111,26 @@
         </ol>
       </div>
       <div>
+        <h3 style="font-size:16px;margin-bottom:8px">Ground rules</h3>
+        <ul class="steps">
+          <li><b>Follow SafeSport rules</b> at all times, including the rules about contact with minors.</li>
+          <li><b>Watch and learn:</b> shadow coaches don't coach the mentor's athletes directly.</li>
+          <li><b>Debrief afterward:</b> the shadow and mentor have a short talk after the event about what was learned.</li>
+        </ul>
+      </div>
+      <div>
         <h3 style="font-size:16px;margin-bottom:8px">Upcoming national events</h3>
-        <div class="tscroll"><table id="shTable"><thead><tr><th>Event</th><th>Free coach registration until</th><th>Schedule released</th></tr></thead><tbody id="shEvents"><tr><td colspan="3" class="empty">Loading USAW's national events…</td></tr></tbody></table></div>
+        <div class="tscroll"><table id="shTable"><thead><tr><th>Event</th><th>Requests and free coach registration close</th><th>Schedule released</th></tr></thead><tbody id="shEvents"><tr><td colspan="3" class="empty">Loading USAW's national events…</td></tr></tbody></table></div>
         <p class="note">USAW's rule: a coach must be registered to enter the warm-up area and field of play. Free (early) coach registration ends at 2 p.m. MT on the Thursday six weeks before the event, regular ($25) four weeks before, and late ($50) runs to the end of the event (2026 National Event Policies). Dates update every night from USAW's event pages.</p>
       </div>
     </div>
-    <details class="review" open><summary>Draft notes for the board</summary><dl>
-      <dt>How requests are sent</dt><dd>Submitting opens the coach's email app with the request addressed to the people listed in <code>data/shadow-recipients.json</code>. While that list is empty, requests go to every WSO representative and athlete rep on <a href="https://www.usaweightlifting.org/club-wso/wso-information/pacific-northwest" target="_blank" rel="noopener">USAW's Pacific Northwest WSO page</a>, re-read every night (<code>data/wso-board.json</code>). A Google Form can replace this later if the board prefers.</dd>
-      <dt>Decided</dt><dd><ul>
-        <li>Who can request: any coach eligible to register as a coach for a USAW national event, as defined by USA Weightlifting (Individual+ membership, Level 1, SafeSport, ADM training, USADA Coach Advantage and a background check). Requesters confirm this on the form.</li>
-        <li>A shadow coach registers themselves as a coach for the event; no athlete entry is needed.</li>
-        <li>Shadow coaches pay their own way: travel, lodging and coach registration (free if done early).</li>
-        <li>The shadow and the mentor coach agree sessions once USAW posts the schedule.</li>
-        <li>No fixed number of places per event.</li>
-        <li>Coaches may ask for a woman coach or another mentor preference; it's matched when a volunteer coach is available, which isn't always possible.</li>
-        <li>A volunteer form for mentor coaches is drafted on the page but optional.</li>
-      </ul></dd>
-      <dt>To decide</dt><dd><ul>
-        <li>Whether mentor coaches need a minimum standard (for example, having coached at a national event).</li>
-        <li>Request deadline (suggested: before free coach registration ends).</li>
-        <li>Ground rules: SafeSport rules around minors, no direct coaching of athletes, a debrief after.</li>
-      </ul></dd>
-    </dl></details>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">This is a draft page under review by the PNW WSO and may change.</div></footer>
-<script src="assets/draft-bar.js?v=20261129j"></script>
-<script src="assets/site-nav.js?v=20261129h"></script>
-<script src="assets/new-pages.js?v=20261228b"></script>
+<footer><div class="wrap">Event dates come from USA Weightlifting and update daily.</div></footer>
+<script src="assets/draft-bar.js?v=20261228d"></script>
+<script src="assets/site-nav.js?v=20261228c"></script>
+<script src="assets/new-pages.js?v=20261228c"></script>
 </body>
 </html>
