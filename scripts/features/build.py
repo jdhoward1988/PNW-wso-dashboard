@@ -3,6 +3,7 @@
   python3 scripts/features/build.py            (run from the repo root; the cloud job runs it daily)
 
 Inputs: data/rankings.json, data/adaptive.json, data/adaptive-results.json, data/qualifying-2027.json,
+data/usaw-national-events.json (event locations),
 scripts/features/qyouth_factors.json. Prints counts only: this repo and its Action logs are public.
 
 Best lifter: Q-points (Huebner et al. 2023), the metric USAW uses for Best Lifter at national events.
@@ -11,7 +12,7 @@ Team scoring: IWF TCRR 6.8.3 place points (28, 25, 23, 22, 21, 20 ... 1 for plac
 USAW national events and the USAW Club League (top 5 men and top 5 women per club score).
 The rankings feed carries totals only, so places are scored on the total (TCRR also scores snatch and C&J).
 """
-import json, sys, collections, os
+import json, sys, collections, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -234,6 +235,35 @@ out['adaptive'] = {'athletes': adp, 'placings': len(AR['results']), 'events': so
 
 qtp = os.path.join(DATA, 'qualifying-2027.json')
 out['qt'] = json.load(open(qtp)) if os.path.exists(qtp) else None
+
+def use_usaw_locations(events):
+    """Replace the typed location of each qualifying event with the one USAW lists for the same start date.
+
+    An event USAW doesn't list on that date keeps its typed location and is named in the log.
+    """
+    path = os.path.join(DATA, 'usaw-national-events.json')
+    if not os.path.exists(path): return
+    listed = {}
+    for e in json.load(open(path)).get('events', []):
+        place = (e.get('location') or '').split(' | ')[0].replace(', United States', '').replace(', Puerto Rico', ', PR').strip()
+        if place: listed[e['start']] = place
+    months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+    for ev in events:
+        year = re.search(r'\d{4}', ev['dates']).group()
+        places = ev['where'].split(' · ')
+        starts = ev['dates'].split(' and ')
+        if len(places) != len(starts): continue
+        for i, text in enumerate(starts):
+            m = re.match(r'([A-Z][a-z]{2})[a-z]*\.? (\d{1,2})', text)
+            start = f'{year}-{months.index(m[1]) + 1:02d}-{int(m[2]):02d}' if m and m[1] in months else text
+            if start not in listed:
+                print(f"location not checked: {ev['name']} ({start}) is not on USAW's national events list")
+                continue
+            label = re.match(r'[^:]*: ', places[i])  # "Series 2: " when one entry covers two events
+            places[i] = (label.group() if label else '') + listed[start]
+        ev['where'] = ' · '.join(places)
+
+if out['qt']: use_usaw_locations(out['qt']['events'])
 
 out['byMonth'] = [mon.get(m, 0) for m in range(1, 13)]
 out['counts'] = {'results': len(rows), 'lifters': len(L), 'clubs': len({x[4] for _, x in rows})}

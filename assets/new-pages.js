@@ -213,7 +213,7 @@ if(document.querySelector('.hub-grid')){
  const T=qualTargets(D.qt).filter(t=>daysTo(t.close)>=0),n=T[0];
  if(n)put('nextDeadline',`Next qualifying deadline: <b>${plural(daysTo(n.close),'day')}</b> · ${esc(n.name)}, ${fmtD(n.close)}`);
  if(D.qt){put('qtCount',`<b>${D.qt.totals.length}</b> totals across ${D.qt.events.length} national events`);put('tracker','Checks every PNW result since <b>Jan 1, '+(D.season-1)+'</b>');}
- put('shadow','Requests go to <b>the whole WSO board</b> · for the 2027 national events');
+ put('shadow','Requests go to <b>the PNW WSO</b> · for the 2027 national events');
  put('lifters',`<b>${D.counts.lifters}</b> ranked PNW lifters from ${D.counts.clubs} clubs`);
  const nb=Object.values(D.bests.all).filter(Boolean).length;put('bests',`Bests set in <b>${nb}</b> of ${Object.keys(D.bests.all).length} weight classes`);
  const w=D.overall.W[0],m=D.overall.M[0];if(w&&m)put('best',`Top Q-points: <b>${esc(w.name)}</b> ${w.q.toFixed(1)} · <b>${esc(m.name)}</b> ${m.q.toFixed(1)}`);
@@ -406,28 +406,30 @@ if(!has('plAgenda')&&!has('rtList'))rememberTabs();
 if(has('copyNl'))document.getElementById('copyNl').addEventListener('click',()=>{const m=document.getElementById('copyMsg'),L=document.getElementById('letter');
  const text=[...L.children].map(e=>e.tagName==='UL'?[...e.children].map(li=>'  • '+li.innerText).join('\n'):e.tagName==='H4'?'\n'+e.innerText.toUpperCase():e.innerText).join('\n\n').replace(/\n{3,}/g,'\n\n');
  navigator.clipboard.writeText(text).then(()=>m.textContent='Copied',()=>{const r=document.createRange();r.selectNodeContents(L);const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Letter selected; copy it manually'});});
-// shadow page forms: each one opens the coach's email app with the request or offer addressed to every
-// WSO representative and athlete rep USAW lists for the PNW (data/wso-board.json, re-read nightly)
+// shadow page forms: each one opens the coach's email app with the request or offer addressed to the people in
+// data/shadow-recipients.json or, while that list is empty, to every WSO representative and athlete rep USAW lists
+// for the PNW (data/wso-board.json, re-read nightly)
 if(has('shForm')){
- let BOARD=[];
+ let TO=[],toBoard=true;
  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
  const ticked=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x=>x.value);
  const send=(subject,lines,msgId)=>{
-  if(!BOARD.length){document.getElementById(msgId).textContent='The WSO board list couldn\'t be loaded. Try again later.';return;}
+  if(!TO.length){document.getElementById(msgId).textContent='The WSO contact list couldn\'t be loaded. Try again later.';return;}
   const body=lines.filter(x=>x!==null).join('\n');
-  location.href=`mailto:${BOARD.map(m=>m.email).join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById(msgId).textContent=`Your email app should open with this addressed to the ${BOARD.length} WSO board members. Send it from there.`;
+  location.href=`mailto:${TO.map(m=>m.email).join(',')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById(msgId).textContent=`Your email app should open with this addressed to ${toBoard?`the ${TO.length} WSO board members`:TO.map(m=>m.name).join(', ')}. Send it from there.`;
  };
  const need=(ids,msgId)=>{for(const id of ids){const e=document.getElementById(id);const bad=e.type==='checkbox'?!e.checked:(!e.value.trim()||(e.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())));
   if(bad){document.getElementById(msgId).textContent=e.type==='checkbox'?'Please confirm you meet USA Weightlifting\'s national event coach requirements.':`Please fill in ${(e.closest('label')||{}).firstChild?.textContent?.trim().toLowerCase()||'this field'}.`;e.focus();return false;}}return true;};
- fetch('data/wso-board.json',{cache:'no-cache'}).then(r=>r.json()).then(B=>{BOARD=(B.members||[]).filter(m=>m.email);
-  const t=`Goes to the PNW WSO board as listed by USA Weightlifting: ${BOARD.map(m=>esc(m.name)).join(', ')}.`;
+ const list=(f,k)=>fetch(`data/${f}.json`,{cache:'no-cache'}).then(r=>r.json()).then(d=>(d[k]||[]).filter(m=>m.email));
+ list('shadow-recipients','recipients').then(R=>{if(R.length){TO=R;toBoard=false;return;}return list('wso-board','members').then(B=>{TO=B;});}).then(()=>{
+  const names=TO.map(m=>esc(m.name)).join(', '),t=toBoard?`Goes to the PNW WSO board as listed by USA Weightlifting: ${names}.`:`Goes to ${names} at the PNW WSO.`;
   ['shTo','voTo'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=t;});}).catch(()=>{});
  document.getElementById('shForm').addEventListener('submit',e=>{e.preventDefault();
   if(!need(['sh-name','sh-email','sh-req'],'shMsg'))return;
   const prefs=ticked('sh-pref').concat(v('sh-pref-other')?[v('sh-pref-other')]:[]);
   send(`Coach shadow request: ${v('sh-event').split(' · ')[0]}`,[
-   'Hello PNW WSO board,','',`I'd like to shadow a coach at ${v('sh-event')}.`,'',
+   'Hello PNW WSO,','',`I'd like to shadow a coach at ${v('sh-event')}.`,'',
    `Name: ${v('sh-name')}`,`Email: ${v('sh-email')}`,`Club: ${v('sh-club')||'—'}`,`USAW certification: ${v('sh-cert')}`,
    `Coach I'd like to shadow: ${v('sh-coach')||'No preference, please match me'}`,
    `Mentor preferences: ${prefs.length?prefs.join('; '):'None'} (I understand these depend on coach availability)`,
@@ -440,7 +442,7 @@ if(has('shForm')){
    const evs=ticked('vo-event');if(!evs.length){document.getElementById('voMsg').textContent='Please tick at least one event you\'re attending.';return;}
    const prefs=ticked('vo-pref');
    send('Coach shadowing: volunteer to host',[
-    'Hello PNW WSO board,','','I can host a coach who wants to shadow me at a national event.','',
+    'Hello PNW WSO,','','I can host a coach who wants to shadow me at a national event.','',
     `Name: ${v('vo-name')}`,`Email: ${v('vo-email')}`,`Club: ${v('vo-club')||'—'}`,`USAW certification: ${v('vo-cert')}`,'',
     'Events I\'m attending:',...evs.map(x=>'- '+x),'',
     'National event coaching experience:',v('vo-exp')||'—','',
