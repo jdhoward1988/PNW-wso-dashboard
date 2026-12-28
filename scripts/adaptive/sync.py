@@ -12,7 +12,7 @@ USAW rankings page after running scripts/rankings/fetch.js.
 Each approved athlete is matched to a USAW rankings profile id:
   1. the profile id the reviewer entered in the sheet, else
   2. their USAW member number (looked up in members.json), else
-  3. an exact name match in data/rankings.json (case/spacing-insensitive),
+  3. an exact name match in this or last season's rankings (case/spacing-insensitive),
      narrowed by club if the name belongs to more than one lifter.
 Athletes that can't be matched with certainty are NOT added; they are listed so the
 reviewer can fill "USAW profile ID" in the sheet. Nothing is guessed.
@@ -47,13 +47,18 @@ def today():
 def main():
     approved = json.loads(pathlib.Path(sys.argv[1]).read_text())['athletes']
     rk = json.loads(RANK.read_text())
-    clubs = rk['clubs']
+    sources = [rk]
+    last = ROOT / 'data' / 'history' / f"rankings-{rk['season'] - 1}.json"
+    if last.exists():
+        sources.append(json.loads(last.read_text()))  # so nobody drops off before their first result of a new season
     people = {}  # normalized name -> {id: set(clubs)}
     ids = set()
-    groups = list(rk['classes'].values()) + [v for g in rk.get('youth', {}).values() for v in g.values()]
-    for rows in groups:
+    groups = [(s, rows) for s in sources for rows in list(s['classes'].values()) + [v for g in s.get('youth', {}).values() for v in g.values()]]
+    for s, rows in groups:
+        clubs = s['clubs']
         for r in rows:
-            ids.add(r[9])
+            if s is rk:
+                ids.add(r[9])
             people.setdefault(norm(r[3]), {}).setdefault(r[9], set()).add(norm(clubs[r[4]]) if r[4] >= 0 else '')
 
     members = json.loads(pathlib.Path(sys.argv[2]).read_text()) if len(sys.argv) > 2 else {}

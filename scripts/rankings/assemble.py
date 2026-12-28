@@ -7,6 +7,9 @@
   python3 scripts/rankings/assemble.py build HASH LENGTH chunk0.txt chunk1.txt ...
       -> joins the chunk files, verifies LENGTH and HASH, writes data/rankings.json
          with today's date (Pacific) as "updated". Exits 1 on any mismatch.
+  python3 scripts/rankings/assemble.py build-last HASH LENGTH chunk0.txt ...
+      -> same checks, but writes data/history/rankings-<season>.json (last season, still
+         collected in January). Refuses to replace it with a list more than 10% shorter.
   python3 scripts/rankings/assemble.py touch
       -> only sets "updated" to today (data checked, nothing new).
 
@@ -69,10 +72,11 @@ def today():
         return datetime.date.today().isoformat()
 
 
-def write(obj):
+def write(obj, path=DATA):
     out = {'season': obj['season'], 'updated': today()}
     out.update({k: obj.get(k, {}) for k in KEYS if k != 'season'})
-    DATA.write_text(json.dumps(out, separators=(',', ':'), ensure_ascii=False))
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(out, separators=(',', ':'), ensure_ascii=False))
 
 
 def main():
@@ -84,7 +88,7 @@ def main():
             print('CHANGED')  # new season
         else:
             print('SAME' if key_hash(cur) == int(sys.argv[2]) else 'CHANGED')
-    elif cmd == 'build':
+    elif cmd in ('build', 'build-last'):
         want_hash, want_len = int(sys.argv[2]), int(sys.argv[3])
         s = ''.join(pathlib.Path(p).read_text(encoding='utf-8').rstrip('\n') for p in sys.argv[4:])
         if len(s.encode('utf-16-le')) // 2 != want_len:
@@ -96,7 +100,13 @@ def main():
         ny = sum(len(v) for g in obj.get('youth', {}).values() for v in g.values())
         if n == 0:
             sys.exit('REFUSING: no results returned (e.g. early in a new season); keeping the current file')
-        write(obj)
+        path = DATA
+        if cmd == 'build-last':
+            path = DATA.parent / 'history' / f'rankings-{obj["season"]}.json'
+            saved = sum(len(v) for v in json.loads(path.read_text())['classes'].values()) if path.exists() else 0
+            if n < 0.9 * saved:
+                sys.exit(f'NOT REPLACED: {n} Open results for {obj["season"]}, but {saved} are saved')
+        write(obj, path)
         print(f'OK: {n} Open results + {ny} youth results in {len(obj.get("youth", {}))} age groups, {len(obj["clubs"])} clubs, season {obj["season"]}')
     elif cmd == 'touch':
         cur = json.loads(DATA.read_text())

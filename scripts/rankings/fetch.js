@@ -2,7 +2,7 @@
 // (paste the whole file into the browser's JavaScript tool, prefixed with "await "). It uses the
 // page's own public API settings (window.env), so no token is stored in this repo.
 //
-// Pulls, for the current year and WSO = Pacific Northwest:
+// Pulls, for the current year (Pacific time) and WSO = Pacific Northwest:
 //   classes — the 16 current Open weight classes (all ages)
 //   youth   — every active USAW youth age-group weight class (16-17, 14-15, 13 Under, 11 Under …),
 //             found from USAW's own labels, e.g. "Women's 16-17 Age Group 48kg". Youth classes
@@ -18,7 +18,9 @@
 (async () => {
   const CHUNK = 18000;
   const WSO_PNW = 2;
-  const season = new Date().getFullYear();
+  // The season is the calendar year in Pacific time (GitHub's machines run on UTC, where the new year starts
+  // eight hours earlier). window._pnwSeason, when set, asks for another season (see sport80.mjs).
+  const season = window._pnwSeason || +new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' }).format(new Date());
   // Current IWF Open classes, women first then men — this order is part of the file format.
   const CLASS_IDS = [942, 943, 944, 945, 946, 947, 948, 949, 934, 935, 936, 937, 938, 939, 940, 941];
   const D = window.env.RANKINGS_DOMAIN_URL;

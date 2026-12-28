@@ -55,7 +55,17 @@ function rememberTabs(){
  for(let pass=0;pass<2;pass++)Object.entries(saved).forEach(([id,k])=>{const g=document.getElementById(id);if(!g||g.hidden)return;const b=[...g.querySelectorAll('button')].find(x=>x.dataset.k===k);if(b&&!b.disabled&&b.getAttribute('aria-pressed')!=='true')b.click();});
  document.addEventListener('click',e=>{const b=e.target.closest('.tabs button');if(!b||!b.dataset.k)return;const g=b.closest('.tabs');if(!g.id)return;const t=store.get('tabs')||{};t[g.id]=b.dataset.k;store.set('tabs',t);});
 }
+// Season switch: once a new season is under way, last season's final figures stay one tap away (?season=2026).
+const ASKED=+(new URLSearchParams(location.search).get('season')||0);
+const HAS_SEASONS=has('recBody')||has('awCards')||has('clubBody');
+function seasonSwitch(D){
+ if(!HAS_SEASONS||!(D.lastSeason||ASKED))return;
+ const now=ASKED?D.season+1:D.season,here=location.pathname.split('/').pop();
+ const link=(y,href,on)=>`<a class="season${on?' on':''}" href="${href}"${on?' aria-current="page"':''}>${y}${y<now?' final':' so far'}</a>`;
+ document.querySelector('.hero .sub').insertAdjacentHTML('afterend',`<nav class="seasons" aria-label="Season">${link(now,here,!ASKED)}${link(now-1,`${here}?season=${now-1}`,!!ASKED)}</nav>`);
+}
 function render(D){
+seasonSwitch(D);
 document.querySelectorAll('.sbSeason').forEach(e=>e.textContent=D.season);
 setText('pgUpdated','Updated '+new Date(D.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}));
 if(has('qtTable')){
@@ -124,8 +134,15 @@ function ov(){const y=ovSt.set==='youth',key=y?'qy':'q',list=(y?D.youthOverall:D
  document.getElementById('ovScoreCol').textContent=LAB[key];
  document.getElementById('ovBody').innerHTML=list.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${prof(r.id,r.name)}<div class="club">${esc(tc(r.club))}</div></td><td>${esc(clsTxt(r.cls))}</td><td class="num">${r.age}</td><td class="kg">${r.total}</td><td class="num">${r.bw}</td><td class="kg">${r[key].toFixed(1)}${r.est?'<sup class="est">*</sup>':''}</td></tr>`).join('')+(y&&list.some(r=>r.est)?'<tr><td colspan="7" class="estnote">* Under 10, scored with the age-10 Q-Youth factors (the youngest the calculator covers).</td></tr>':'');}
 tabs('ovSet',k=>{ovSt.set=k;ov()});tabs('ovTabs',k=>{ovSt.sex=k;ov()});ov();
+const IM=D.improved,mi=document.querySelector('.improved');
+if(IM){
+ mi.querySelector('h3').textContent=`Most Improved · ${D.season} season so far`;
+ mi.querySelector('p').textContent=`Points gained over each lifter's best ${IM.since} score, out of ${plural(IM.compared,'lifter')} with a result in both seasons. Every meet result counts. Youth lifters are compared on Q-Youth, Masters on Q-Masters and everyone else on Q-points. A lifter who changed category between seasons is compared on Q-points.`;
+ mi.insertAdjacentHTML('beforeend',IM.top.length?`<div class="tscroll" style="margin-top:12px"><table><thead><tr><th class="num">#</th><th>Lifter</th><th class="num">${IM.since}</th><th class="num">${D.season}</th><th class="num">Gained</th></tr></thead><tbody>${IM.top.map((r,i)=>`<tr><td class="num">${i+1}</td><td>${prof(r.id,r.name)}${r.est?'<sup class="est">*</sup>':''}<div class="club">${r.club?esc(tc(r.club))+' · ':''}${LAB[r.key]}</div></td><td class="num">${r.from.toFixed(1)}<div class="club">${r.fromTotal} kg</div></td><td class="num">${r.to.toFixed(1)}<div class="club">${r.toTotal} kg</div></td><td class="kg">+${r.gain.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`:`<p>No one has beaten their ${IM.since} score yet.</p>`);
+}else{
 document.getElementById('miSeason').textContent=D.archive.season;document.getElementById('miNext').textContent=D.archive.season+1;
 document.getElementById('miCount').textContent=D.archive.lifters;document.getElementById('miQy').textContent=D.archive.withQy;
+}
 }
 if(has('clubBody')){
 // clubs
@@ -137,6 +154,8 @@ function teams(){const t=D.teams[tm.set][tm.scope][tm.div];const mx=t.length?t[0
  document.getElementById('clubBody').innerHTML=t.map((c,i)=>`<tr class="clubrow" data-i="${i}" tabindex="0" aria-expanded="false"><td class="num">${i+1}</td><td>${esc(tc(c.club))}</td><td class="kg">${c.pts}</td><td class="barcell"><div class="bar" style="width:${(c.pts/mx*100).toFixed(1)}%"></div></td><td class="num">${c.n}</td><td class="num">${c.firsts||''}</td></tr><tr class="scorers" hidden><td></td><td colspan="5">${[...c.top].sort((a,b)=>b[3]-a[3]).map(s=>`${esc(s[0])} <span class="club">${esc(s[1])} · ${ord(s[2])} · ${s[3]} pts</span>`).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No scoring results in this period.</td></tr>';}
 document.getElementById('clubBody').addEventListener('click',e=>{const r=e.target.closest('.clubrow');if(!r)return;const n=r.nextElementSibling;n.hidden=!n.hidden;r.setAttribute('aria-expanded',!n.hidden);});
 document.getElementById('clubBody').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('clubrow')){e.preventDefault();e.target.click();}});
+// weight classes changed Aug 1, 2026, so that split only means something for the 2026 season
+if(D.season!==2026){const b=document.querySelector('#tmScope [data-k="since"]');b.hidden=b.disabled=true;}
 tabs('tmSet',k=>{tm.set=k;teams()});tabs('tmScope',k=>{tm.scope=k;teams()});tabs('tmDiv',k=>{tm.div=k;teams()});teams();
 }
 if(has('adpList')){
@@ -161,14 +180,16 @@ if(has('letter')){
 // nightly data (D.quarterNow); upcoming events and deadlines from the calendar data. [Bracketed] text is for
 // the board to fill in before sending.
 (function(){
- const Q=D.quarterNow,y=D.season,from=`${y}-${Q.from.slice(0,2)}-${Q.from.slice(2)}`;
+ // For the first month of a quarter the letter being written is the one for the quarter that just ended.
+ const early=D.quarterLast&&(dOf(D.updated)-dOf(D.quarterNow.start))/864e5<31;
+ const write=Q=>{const y=+Q.start.slice(0,4),from=Q.start,crosses=from.slice(5,7)==='11';
  const cl=c=>c.replace(/^(Wo)?men's /i,'').replace(/^(\d+)\+kg$/,'+$1 kg').replace(/(\d)kg$/,'$1 kg');
  const sexw=c=>c.startsWith('Women')?'women':'men';
  const word=n=>['no','one','two','three','four','five','six','seven','eight','nine','ten'][n]||String(n);
  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
  const lvl={N:'a national meet',I:'an international meet',A:'a North American Open Series meet',L:'a local meet'};
- const QN={2:'February–April',5:'May–July',8:'August–October',11:'November–January',1:'January'}[+Q.from.slice(0,2)];
- const end=new Date(D.updated+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ const QN={2:'February–April',5:'May–July',8:'August–October',11:'November–January'}[+from.slice(5,7)];
+ const end=new Date(Q.end+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
  const start=new Date(from+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric'});
  Promise.all(['sport80-events','usaw-national-events'].map(n=>fetch(`data/${n}.json`,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null))).then(([S,U])=>{
   const horizon=isoD(new Date(dOf(TODAY).getTime()+100*864e5));
@@ -179,18 +200,18 @@ if(has('letter')){
   if(U)(U.events||[]).forEach(e=>{if(e.start>=TODAY&&e.start<=horizon)up.push([e.start,`${e.name.replace(/^20\d\d\s+/,'')}, ${(e.location||'').split(' | ')[0].replace(', United States','')}, ${fmtRange(e.start,e.end)}`])});
   up.sort((a,b)=>a[0]<b[0]?-1:1);
   const dl=qualTargets(D.qt).filter(t=>t.close>=TODAY&&t.close<=horizon).map(t=>`${t.name}: totals must be made by ${fmtD(t.close)}`);
-  const nat=Q.usTop10.slice(0,6),best=[Q.bestQ.W[0],Q.bestQ.M[0]].filter(Boolean),top3=(D.teams.open.season.A||[]).slice(0,3);
+  const nat=Q.usTop10.slice(0,6),best=[Q.bestQ.W[0],Q.bestQ.M[0]].filter(Boolean),over=+D.updated.slice(0,4),ended=over>y,top3=(D.season>y?D.lastStandings||[]:D.teams.open.season.A||[]).slice(0,3);
   const blocks=[
    ['p','Dear PNW lifters, coaches, clubs and meet directors,'],
    ['p',`Here is our update for ${start} through ${end}.`+(Q.results<10?' It has been a quieter stretch on the platform, so this update looks ahead.':'')],
    ['h','By the numbers'],
    ['ul',Q.results?[`${Q.lifters} PNW lifters from ${Q.clubs} clubs set ${Q.results} season-best totals`,...(Q.national?[`${Q.national} of them came at national meets`]:[])]:['No new PNW season-best totals yet this quarter']],
    ...(nat.length?[['h','On the national stage'],['p',`${cap(word(nat.length))} PNW ${nat.length===1?'lifter ranks':'lifters rank'} in the top 10 in the country with a total from this quarter.`],
-    ['ul',nat.map(r=>`${r.name} (${tc(r.club)}): ${r.us===1?'the top total':'#'+r.us} in the US in the ${sexw(r.cls)}'s ${cl(r.cls)}, ${r.total} kg at ${lvl[r.lvl]||'a meet'}`)]]:[]),
+    ['ul',nat.map(r=>`${r.name} (${tc(r.club)}): ${r.us===1?'the top total':'#'+r.us} in the US ${r.season<over?`for ${r.season}`:`so far in ${r.season}`} in the ${sexw(r.cls)}'s ${cl(r.cls)}, ${r.total} kg at ${lvl[r.lvl]||'a meet'}`)]]:[]),
    ...(best.length?[['h','Best lifters'],['p','Scored with Q-points, the method USAW uses to name Best Lifter at its national events:'],
     ['ul',best.map(b=>`${b.name} (${tc(b.club)}): ${b.q.toFixed(1)} Q-points, ${b.total} kg at ${b.bw} kg bodyweight`)]]:[]),
    ['h','Club standings'],
-   ['ul',top3.length?top3.map((t,i)=>`${['1st','2nd','3rd'][i]} for the ${y} season so far: ${tc(t.club)}, ${t.pts} points`):['[Club standings]']],
+   ['ul',top3.length?top3.map((t,i)=>`${['1st','2nd','3rd'][i]} ${ended?`in the final ${y} standings`:`for the ${y} season so far`}: ${tc(t.club)}, ${t.pts} points`):['[Club standings]']],
    ['h','Coming up'],
    ['ul',up.length?up.map(x=>x[1]):['[Upcoming meets, courses and camps]']],
    ...(dl.length?[['h','Qualifying deadlines'],['ul',dl]]:[]),
@@ -202,8 +223,17 @@ if(has('letter')){
    ['p','Jacob Howard\nPNW WSO Board\n[contact email]'],
   ];
   const html=blocks.map(([t,v])=>t==='h'?`<h4>${esc(v)}</h4>`:t==='ul'?`<ul>${v.map(x=>`<li>${esc(x).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>')}</li>`).join('')}</ul>`:`<p>${esc(v).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>').replace(/\n/g,'<br>')}</p>`).join('');
-  document.getElementById('letter').innerHTML=`<p class="lt-sub">PNW WSO Quarterly Update · ${QN} ${Q.from.slice(0,2)==='11'?`${y}–${String(y+1).slice(2)}`:y}</p>`+html;
- });
+  document.getElementById('letter').innerHTML=`<p class="lt-sub">PNW WSO Quarterly Update · ${QN} ${crosses?`${y}–${String(y+1).slice(2)}`:y}</p>`+html;
+ });};
+ const box=document.getElementById('letterTabs');
+ if(box&&D.quarterLast){
+  const nm=q=>{const a=dOf(q.start);return `${MON[a.getMonth()]}–${MON[(a.getMonth()+2)%12]}`};
+  box.innerHTML=`<button type="button" data-k="last" aria-pressed="${!!early}">Quarter just ended · ${nm(D.quarterLast)}</button><button type="button" data-k="now" aria-pressed="${!early}">This quarter · ${nm(D.quarterNow)}</button>`;
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));write(b.dataset.k==='last'?D.quarterLast:D.quarterNow)});
+ }
+ // the data file before the first nightly run with this version has no start date
+ if(D.quarterNow&&D.quarterNow.start)write(early?D.quarterLast:D.quarterNow);
+ else document.getElementById('letter').innerHTML='<p class="empty">The letter appears after the next daily update.</p>';
 })();
 }
 if(document.querySelector('.hub-grid')){
@@ -471,6 +501,6 @@ if(has('refBody')){
  }).catch(()=>{document.getElementById('refBody').innerHTML='<tr><td colspan="3" class="empty">The referee list couldn\'t be loaded. Try again later.</td></tr>';});
 }
 if(document.querySelector('[data-needs="new-pages"]')){
- fetch('data/new-pages.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(e=>{console.error(e);const m=document.querySelector('[data-needs="new-pages"]');if(m)m.insertAdjacentHTML('afterbegin','<p class="empty">This page\'s data couldn\'t be loaded. Try again later.</p>');});
+ fetch(ASKED&&HAS_SEASONS?`data/history/pages-${ASKED}.json`:'data/new-pages.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(e=>{console.error(e);const m=document.querySelector('[data-needs="new-pages"]');if(m)m.insertAdjacentHTML('afterbegin','<p class="empty">This page\'s data couldn\'t be loaded. Try again later.</p>');});
 }
 })();
