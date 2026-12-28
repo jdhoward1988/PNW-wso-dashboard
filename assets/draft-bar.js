@@ -1,10 +1,11 @@
 // Draft pages menu: a gold "Drafts" dropdown in the top bar, right after the "PNW WSO site" button, listing the
 // pages still in review. To publish a page, add it to MENUS in assets/site-nav.js and remove it from DRAFTS below.
 (function () {
-  // Pages still in review. Published pages are in the top-bar menus (assets/site-nav.js).
+  // Pages in review that visitors may open. While this is empty the menu doesn't show. wso.html and
+  // quarterly-draft.html are left out on purpose: the board opens them by direct link.
   var DRAFTS = [
-    ['wso.html', 'WSO section'], ['quarterly-draft.html', 'Quarterly update draft']
   ];
+  if (!DRAFTS.length) return;
   var right = document.querySelector('.topbar .topbar-right');
   if (!right || right.querySelector('.draft-menu')) return;
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
