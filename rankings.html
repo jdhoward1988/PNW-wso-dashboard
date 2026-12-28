@@ -290,7 +290,8 @@
   <div class="wrap">
     <div class="eyebrow"><span id="seasonLabel">2026</span> Season · Updated <span id="updatedLabel">Oct 16, 2026</span></div>
     <h1>PNW<br>Rankings</h1>
-    <p class="sub">Best totals by Pacific Northwest WSO lifters in Alaska, Oregon and Washington this year, by weight class and age group. Results come from USA Weightlifting's official rankings.</p>
+    <p class="sub">Best totals by Pacific Northwest WSO lifters in Alaska, Oregon and Washington this season, by weight class and age group. Results come from USA Weightlifting's official rankings.</p>
+    <nav class="cta-row" id="seasons" aria-label="Season" style="margin:0 0 20px" hidden></nav>
     <div class="stats" id="stats" aria-live="polite"></div>
     <div class="cta-row">
       <a class="pill-btn on-green" href="#leaders">Class leaders ↓</a>
@@ -404,6 +405,9 @@
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const ACRONYMS = new Set(['CFW','RCF','MKG','GSC','WLC','CHFP','PR','USA','WA','OR','AK','PNW','II','III']);
   const state = { g:'W', wc:null, age:'all', yg:null, div:'all', q:'', club:'' };
+  // ?season=2026 shows last season's final list, kept in data/history/
+  const ASKED = +(new URLSearchParams(location.search).get('season') || 0);
+  const FIRST_SEASON = 2026; // the first season this site saved
   let DATA = null, ROWS = [], ADAPTIVE = { athletes:{} };
   const AD_CATS = { PD:'Physical Disability', VI:'Visual Impairment', DHH:'Deaf / Hard of Hearing', ID:'Intellectual Impairment' };
   const AD_SHORT = { PD:'Physical', VI:'Visual', DHH:'Deaf / HoH', ID:'Intellectual' };
@@ -479,6 +483,12 @@
       }
     }
     document.getElementById('seasonLabel').textContent = yr;
+    if (ASKED || yr > FIRST_SEASON){
+      const now = ASKED ? yr + 1 : yr, nav = document.getElementById('seasons');
+      const link = (y, href, on) => `<a class="pill-btn on-green" href="${href}"${on ? ' aria-current="page" style="background:var(--gold);border-color:var(--gold);color:#08172A"' : ''}>${y} ${y < now ? 'final' : 'so far'}</a>`;
+      nav.innerHTML = link(now, 'rankings.html', !ASKED) + link(now - 1, `rankings.html?season=${now - 1}`, !!ASKED);
+      nav.hidden = false;
+    }
     document.getElementById('footSeason').textContent = yr;
     document.getElementById('updatedLabel').textContent = fmtLong(DATA.updated);
     document.getElementById('footUpdated').textContent = fmtLong(DATA.updated);
@@ -645,7 +655,7 @@
   const adaptiveLoad = fetch('data/adaptive.json', { cache:'no-cache' })
     .then(r => r.ok ? r.json() : null).catch(() => null)
     .then(a => { if (a && a.athletes) ADAPTIVE = a; });
-  fetch('data/rankings.json', { cache:'no-cache' })
+  fetch(ASKED ? `data/history/rankings-${ASKED}.json` : 'data/rankings.json', { cache:'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => adaptiveLoad.then(() => { DATA = d; build(); }))
     .catch(() => {

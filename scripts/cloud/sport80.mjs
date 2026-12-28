@@ -11,7 +11,7 @@
 //             USAW membership number).
 // Always writes data/cloud-status.json (no athlete names; this repo and its logs are public).
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -261,11 +261,28 @@ try {
 // ---- 2. Rankings + adaptive (with --rankings; the workflow passes it daily) ----
 if (doRankings) {
   const dir = mkdtempSync(join(tmpdir(), 'pnw-'));
-  let rankPageOk = false;
+  let rankPageOk = false, lastSeason = null;
+  const [year, month] = today.split('-').map(Number);
+  const readRankings = async season => {
+    const src = readFileSync('scripts/rankings/fetch.js', 'utf8').trim().replace(/;$/, '');
+    return page.evaluate(`(async () => {\n window._pnwSeason = ${season};\n return await ${src}\n})()`);
+  };
   try {
     await page.goto(`${BASE}/public/rankings/all`, { waitUntil: 'networkidle', timeout: 90000 });
-    const src = readFileSync('scripts/rankings/fetch.js', 'utf8').trim().replace(/;$/, '');
-    const res = await page.evaluate(`(async () => {\n return await ${src}\n})()`);
+    // In January, read last season again too: USAW posts results about a week after a meet, so late-December
+    // results arrive after the season has changed. Kept in data/history/rankings-<season>.json.
+    if (month === 1) {
+      try {
+        const last = await readRankings(year - 1);
+        writeFileSync(join(dir, 'last.txt'), await page.evaluate(() => window._pnwRankS), 'utf8');
+        lastSeason = { ok: true, result: run('python3', ['scripts/rankings/assemble.py', 'build-last', String(last.hash), String(last.length), join(dir, 'last.txt')]) };
+      } catch (e) {
+        failed = true;
+        lastSeason = { ok: false, error: String((e.stderr || '') + (e.message || e)).slice(0, 300) };
+        console.error('LAST SEASON:', lastSeason.error);
+      }
+    }
+    const res = await readRankings(year);
     rankPageOk = true;
     const check = run('python3', ['scripts/rankings/assemble.py', 'check', String(res.keyHash), String(res.season)]);
     const s = await page.evaluate(() => window._pnwRankS);
@@ -274,12 +291,22 @@ if (doRankings) {
     console.log(check, '|', out);
     status.rankings = { ok: true, pnwChanged: check === 'CHANGED', result: out };
   } catch (e) {
-    failed = true;
     const msg = String((e.stderr || '') + (e.message || e)).slice(0, 400);
-    status.rankings = { ok: /REFUSING/.test(msg), error: msg };
-    console.error('RANKINGS:', msg);
     try { run('git', ['checkout', 'data/rankings.json']); } catch { }
+    // An empty list is expected at the start of a season, until USAW posts its first PNW result: keep showing
+    // last season, with any late results. An empty list at any other time is a real failure.
+    const savedSeason = JSON.parse(readFileSync('data/rankings.json', 'utf8')).season;
+    if (/REFUSING/.test(msg) && savedSeason === year - 1 && month <= 2) {
+      if (lastSeason && lastSeason.ok) copyFileSync(`data/history/rankings-${year - 1}.json`, 'data/rankings.json');
+      status.rankings = { ok: true, pnwChanged: false, waitingForSeason: year, result: `No ${year} results posted yet; still showing ${year - 1}` };
+      console.log(status.rankings.result);
+    } else {
+      failed = true;
+      status.rankings = { ok: false, error: msg };
+      console.error('RANKINGS:', msg);
+    }
   }
+  if (lastSeason) status.rankings.lastSeason = lastSeason;
   try {
     if (!rankPageOk) throw new Error('rankings page unavailable; adaptive list left unchanged');
     const r = await fetch(WEBAPP, { redirect: 'follow' });
@@ -287,6 +314,15 @@ if (doRankings) {
     if (!Array.isArray(approved.athletes)) throw new Error('approved list: unexpected response');
     const hashes = approved.athletes.map(a => a.member).filter(Boolean);
     const members = await page.evaluate(h => window._pnwMemberIds(h), hashes);
+    // An athlete with no result yet this season is looked up in last season's rankings, so they stay listed.
+    const missing = hashes.map(h => String(h).toLowerCase()).filter(h => !members[h]);
+    if (missing.length) {
+      try {
+        await readRankings(year - 1);
+        const before = await page.evaluate(h => window._pnwMemberIds(h), missing);
+        for (const [h, id] of Object.entries(before)) if (id) members[h] = id;
+      } catch (e) { console.error('ADAPTIVE: last season not checked:', e.message || e); }
+    }
     writeFileSync(join(dir, 'approved.json'), JSON.stringify(approved));
     writeFileSync(join(dir, 'members.json'), JSON.stringify(members));
     const out = run('python3', ['scripts/adaptive/sync.py', join(dir, 'approved.json'), join(dir, 'members.json')]);
