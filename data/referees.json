@@ -1,6 +1,6 @@
 {
  "source": "USA Weightlifting's public Referees listing on Sport80 (widget 5), filtered to the Pacific Northwest WSO; state from the listing's State filter",
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "referees": [
   {
    "name": "Holly Arrow",
@@ -92,12 +92,6 @@
    "name": "Steven Hallam",
    "level": "WSO Referee",
    "state": "AK"
-  },
-  {
-   "name": "Lauren Hatmaker",
-   "level": "IWF Category 1 Referee",
-   "state": "OR",
-   "wso": true
   },
   {
    "name": "Peter Hong",

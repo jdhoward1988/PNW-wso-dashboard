@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "events": {
   "ok": true,
   "changed": false,
@@ -29,18 +29,18 @@
  },
  "referees": {
   "ok": true,
-  "changed": false,
+  "changed": true,
   "nationwide": 728,
-  "pnw": 43,
+  "pnw": 42,
   "by": "state filter",
   "states": {
    "Alaska": 3,
-   "Oregon": 23,
+   "Oregon": 22,
    "Washington": 16
   }
  },
  "sources": {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "national": {
    "ok": true,
    "changed": false,
@@ -58,16 +58,16 @@
   }
  },
  "results": {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "ok": true,
   "lifters": 548,
   "results": 1830,
-  "reread": 73,
+  "reread": 80,
   "failed": 0,
   "recentlyLifted": 0
  },
  "qualifying": {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "ok": true,
   "count": 925,
   "changed": 0,
